@@ -66,6 +66,10 @@ resource "google_cloud_run_v2_service" "app" {
         name  = "ENABLE_BQ_PERSISTENT_CACHE"
         value = "true"
       }
+      env {
+        name  = "ADK_MODEL"
+        value = "gemini-2.5-pro"
+      }
     }
   }
 
