@@ -1,0 +1,10 @@
+.git
+.venv
+__pycache__
+*.pyc
+notebooks/
+data/
+infra/terraform/.terraform
+*.tfstate*
+tests/
+.DS_Store

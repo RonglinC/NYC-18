@@ -19,6 +19,14 @@ credentials.json
 .DS_Store
 Thumbs.db
 
+# Terraform state & cache
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/.terraform.lock.hcl
+infra/terraform/terraform.tfvars
+
+
 # Local data pulls. The two BEA files are DELIBERATE exceptions - they are the
 # pinned coefficient table the notebook depends on, and the concordance used to
 # build it, so the mapping can be audited rather than taken on trust.
