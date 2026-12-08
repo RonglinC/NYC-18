@@ -99,14 +99,17 @@ function renderStoreTable() {
       return `
       <tr class="store-row" data-store-id="${store.business_id}">
         <td>
-          <span class="store-name-link">#${store.rank} ${store.name} →</span>
+          <span class="store-name-link"><span class="rank-chip">${store.rank}</span> ${store.name} →</span>
           <div class="store-address">${store.address}</div>
           <div style="margin-top:6px;">${archetypeBadge(store.node_archetype)}</div>
         </td>
         <td>
           <span class="industry-code">NAICS ${store.naics4}</span>
           <div>${store.industry_label}</div>
-          <span class="score-pill">HITL Score: ${store.priority_score}</span>
+          <div class="score-bar-wrap">
+            <div class="score-bar-label"><span>HITL Score</span><span>${store.priority_score}</span></div>
+            <div class="score-bar-track"><div class="score-bar-fill" style="width:${Math.min(100, store.priority_score)}%"></div></div>
+          </div>
         </td>
         <td>
           <div class="money-cell-val">Needs ${fmtMoney(store.money_needed_usd)}</div>
@@ -219,10 +222,10 @@ function renderCascadeGraph(subgraph) {
   const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
   defs.innerHTML = `
     <marker id="arrow-supply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
     </marker>
     <marker id="arrow-footfall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
     </marker>
   `;
   svg.appendChild(defs);
@@ -239,7 +242,7 @@ function renderCascadeGraph(subgraph) {
     label.setAttribute("x", x);
     label.setAttribute("y", 22);
     label.setAttribute("text-anchor", "middle");
-    label.setAttribute("fill", "#64748b");
+    label.setAttribute("fill", "#94a3b8");
     label.setAttribute("font-size", "10.5");
     label.setAttribute("font-weight", "700");
     label.textContent = colTitles[String(hopVal)] || `HOP ${hopVal}`;
@@ -263,8 +266,8 @@ function renderCascadeGraph(subgraph) {
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("d", `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
     path.setAttribute("fill", "none");
-    path.setAttribute("stroke", isFootfall ? "#be123c" : "#475569");
-    path.setAttribute("stroke-width", "2");
+    path.setAttribute("stroke", isFootfall ? "#fb7185" : "#94a3b8");
+    path.setAttribute("stroke-width", "2.1");
     path.setAttribute("stroke-dasharray", "6 4");
     path.setAttribute("marker-end", isFootfall ? "url(#arrow-footfall)" : "url(#arrow-supply)");
     svg.appendChild(path);
@@ -273,7 +276,7 @@ function renderCascadeGraph(subgraph) {
     txt.setAttribute("x", midX);
     txt.setAttribute("y", (y1 + y2) / 2 - 6);
     txt.setAttribute("text-anchor", "middle");
-    txt.setAttribute("fill", isFootfall ? "#9f1239" : "#334155");
+    txt.setAttribute("fill", isFootfall ? "#fda4af" : "#cbd5e1");
     txt.setAttribute("font-size", "9.8");
     txt.setAttribute("font-weight", "600");
     txt.textContent = isFootfall
@@ -282,30 +285,30 @@ function renderCascadeGraph(subgraph) {
     svg.appendChild(txt);
   });
 
-  // Draw nodes (each shows Store Name + Money Needed)
+  // Draw glowing dark-studio nodes (each shows Store Name + Money Needed)
   nodes.forEach((n) => {
     const p = pos[n.business_id];
     const isSelected = n.business_id === state.selectedNodeId;
 
-    let stroke = "#0284c7";
-    let headerBg = "#e0f2fe";
-    let headerText = "#0369a1";
+    let stroke = "#38bdf8";
+    let headerBg = "rgba(56, 189, 248, 0.22)";
+    let headerText = "#7dd3fc";
     let tag = "HOP 1";
 
     if (n.hop === 0) {
-      stroke = "#1d4ed8";
-      headerBg = "#dbeafe";
-      headerText = "#1e40af";
+      stroke = "#3b82f6";
+      headerBg = "rgba(59, 130, 246, 0.28)";
+      headerText = "#93c5fd";
       tag = "SELECTED STORE";
     } else if (n.hop === 2) {
-      stroke = "#d97706";
-      headerBg = "#fef3c7";
-      headerText = "#92400e";
+      stroke = "#f59e0b";
+      headerBg = "rgba(245, 158, 11, 0.24)";
+      headerText = "#fcd34d";
       tag = "HOP 2 HIDDEN";
     } else if (n.hop === -1) {
-      stroke = "#be123c";
-      headerBg = "#ffe4e6";
-      headerText = "#9f1239";
+      stroke = "#f43f5e";
+      headerBg = "rgba(244, 63, 94, 0.25)";
+      headerText = "#fda4af";
       tag = "CLOSING ANCHOR";
     }
 
@@ -323,24 +326,24 @@ function renderCascadeGraph(subgraph) {
     rect.setAttribute("y", p.y);
     rect.setAttribute("width", nodeW);
     rect.setAttribute("height", nodeH);
-    rect.setAttribute("rx", "10");
-    rect.setAttribute("fill", "#ffffff");
-    rect.setAttribute("stroke", isSelected ? "#0f172a" : stroke);
-    rect.setAttribute("stroke-width", isSelected ? "3.2" : "1.8");
+    rect.setAttribute("rx", "11");
+    rect.setAttribute("fill", "#1e293b");
+    rect.setAttribute("stroke", isSelected ? "#ffffff" : stroke);
+    rect.setAttribute("stroke-width", isSelected ? "3" : "1.8");
     g.appendChild(rect);
 
     const topBar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
     topBar.setAttribute("x", p.x + 1);
     topBar.setAttribute("y", p.y + 1);
     topBar.setAttribute("width", nodeW - 2);
-    topBar.setAttribute("height", 20);
-    topBar.setAttribute("rx", "8");
+    topBar.setAttribute("height", 21);
+    topBar.setAttribute("rx", "9");
     topBar.setAttribute("fill", headerBg);
     g.appendChild(topBar);
 
     const tagEl = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    tagEl.setAttribute("x", p.x + 8);
-    tagEl.setAttribute("y", p.y + 14);
+    tagEl.setAttribute("x", p.x + 9);
+    tagEl.setAttribute("y", p.y + 15);
     tagEl.setAttribute("fill", headerText);
     tagEl.setAttribute("font-size", "9.5");
     tagEl.setAttribute("font-weight", "800");
@@ -348,18 +351,18 @@ function renderCascadeGraph(subgraph) {
     g.appendChild(tagEl);
 
     const nameEl = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    nameEl.setAttribute("x", p.x + 8);
-    nameEl.setAttribute("y", p.y + 39);
-    nameEl.setAttribute("fill", "#0f172a");
-    nameEl.setAttribute("font-size", "11.2");
+    nameEl.setAttribute("x", p.x + 9);
+    nameEl.setAttribute("y", p.y + 40);
+    nameEl.setAttribute("fill", "#f8fafc");
+    nameEl.setAttribute("font-size", "11.4");
     nameEl.setAttribute("font-weight", "700");
     nameEl.textContent = n.name.length > 24 ? n.name.slice(0, 22) + "…" : n.name;
     g.appendChild(nameEl);
 
     const moneyEl = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    moneyEl.setAttribute("x", p.x + 8);
-    moneyEl.setAttribute("y", p.y + 60);
-    moneyEl.setAttribute("fill", n.money_needed_usd > 0 ? "#059669" : "#be123c");
+    moneyEl.setAttribute("x", p.x + 9);
+    moneyEl.setAttribute("y", p.y + 61);
+    moneyEl.setAttribute("fill", n.money_needed_usd > 0 ? "#34d399" : "#fda4af");
     moneyEl.setAttribute("font-size", "12");
     moneyEl.setAttribute("font-weight", "800");
     moneyEl.textContent =

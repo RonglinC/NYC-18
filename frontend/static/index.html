@@ -1,1670 +1,326 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Supply-Chain Social Security — Mission Street Grant Advisor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corridor Grant Advisor - Mission St Anchor Relief</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    :root {
-      --bg-canvas: #F7F6F2;
-      --bg-surface: #FFFFFF;
-      --bg-surface-subtle: #F0EFE9;
-      --bg-surface-elevated: #FFFFFF;
-      --border-default: #DDDAD0;
-      --border-strong: #B8B3A6;
-      --text-primary: #1C1E21;
-      --text-secondary: #4E555E;
-      --text-muted: #656C76;
-      --accent-primary: #1E5631;
-      --accent-primary-hover: #164024;
-      --accent-primary-soft: #ECFDF5;
-      --accent-primary-text: #065F46;
-      --focus-ring: #0F62FE;
-
-      --anchor-bg: #FEF2F2;
-      --anchor-text: #991B1B;
-      --anchor-border: #DC2626;
-
-      --cascade-stroke: #C2410C;
-      --dotted-stroke: #2563EB;
-      --dotted-bg: #EFF6FF;
-      --dotted-text: #1E40AF;
-
-      --core-bg: #F0FDFA;
-      --core-text: #115E59;
-      --core-border: #0D9488;
-
-      --ripple-bg: #FFFBEB;
-      --ripple-text: #92400E;
-      --ripple-border: #D97706;
-
-      --caveat-bg: #FEFCE8;
-      --caveat-text: #854D0E;
-      --caveat-border: #CA8A04;
-
-      --shadow-sm: 0 1px 2px rgba(28, 30, 33, 0.05);
-      --shadow-md: 0 8px 24px rgba(28, 30, 33, 0.10);
-      --shadow-lg: 0 18px 40px rgba(28, 30, 33, 0.18);
-
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-    }
-
-    html.dark {
-      --bg-canvas: #111418;
-      --bg-surface: #1A1F26;
-      --bg-surface-subtle: #232A33;
-      --bg-surface-elevated: #28303B;
-      --border-default: #303946;
-      --border-strong: #4A5668;
-      --text-primary: #F2F4F7;
-      --text-secondary: #B4BDC9;
-      --text-muted: #8A94A3;
-      --accent-primary: #4ADE80;
-      --accent-primary-hover: #22C55E;
-      --accent-primary-soft: #122E24;
-      --accent-primary-text: #6EE7B7;
-      --focus-ring: #60A5FA;
-
-      --anchor-bg: #3B181A;
-      --anchor-text: #FCA5A5;
-      --anchor-border: #EF4444;
-
-      --cascade-stroke: #F97316;
-      --dotted-stroke: #60A5FA;
-      --dotted-bg: #172554;
-      --dotted-text: #93C5FD;
-
-      --core-bg: #132E2C;
-      --core-text: #5EEAD4;
-      --core-border: #14B8A6;
-
-      --ripple-bg: #382812;
-      --ripple-text: #FCD34D;
-      --ripple-border: #F59E0B;
-
-      --caveat-bg: #2D2612;
-      --caveat-text: #FDE047;
-      --caveat-border: #EAB308;
-
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.28);
-      --shadow-md: 0 10px 28px rgba(0,0,0,0.38);
-      --shadow-lg: 0 20px 44px rgba(0,0,0,0.55);
-    }
-
-    html.font-hyperlegible { --font-sans: "Atkinson Hyperlegible Next", "Plus Jakarta Sans", sans-serif; }
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html, body {
-      margin: 0; padding: 0; background: var(--bg-canvas); color: var(--text-primary);
-      font-family: var(--font-sans); font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased;
-    }
-
-    .tabular { font-variant-numeric: tabular-nums; }
-    .mono { font-family: var(--font-mono); }
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-    }
-    :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-    .skip-link {
-      position: absolute; top: -48px; left: 16px; z-index: 1000; padding: 10px 16px;
-      background: var(--accent-primary); color: #fff; font-weight: 600; border-radius: 8px; text-decoration: none;
-    }
-    .skip-link:focus { top: 12px; }
-
-    /* Civic Editorial Topbar */
-    .topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: var(--bg-surface); border-bottom: 1px solid var(--border-default);
-    }
-    .topbar-inner {
-      max-width: 1560px; margin: 0 auto; padding: 0 20px; height: 64px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; cursor: pointer; background: none; border: 0; text-align: left; color: inherit; font-family: inherit; padding: 0; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 10px; background: var(--accent-primary); color: #fff;
-      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;
-    }
-    html.dark .brand-mark { color: #111418; }
-    .brand-title { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.2; }
-    .brand-sub { font-size: 12px; color: var(--text-secondary); }
-    .topbar-actions { display: flex; align-items: center; gap: 8px; position: relative; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      min-height: 38px; padding: 0 12px; border-radius: var(--radius-md);
-      border: 1px solid var(--border-default); background: var(--bg-surface-subtle);
-      color: var(--text-primary); font-family: inherit; font-size: 13px; font-weight: 600;
-      cursor: pointer; text-decoration: none; transition: background 0.15s, border-color 0.15s;
-    }
-    .btn:hover { border-color: var(--border-strong); background: var(--bg-surface); }
-    .btn-icon { width: 38px; padding: 0; }
-    .btn-sm { min-height: 32px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
-    .btn-primary { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
-    html.dark .btn-primary { color: #111418; }
-    .btn-primary:hover { background: var(--accent-primary-hover); border-color: var(--accent-primary-hover); }
-    .btn-primary:disabled {
-      opacity: 0.45; cursor: not-allowed; background: var(--bg-surface-subtle);
-      border-color: var(--border-default); color: var(--text-muted);
-    }
-
-    /* Container & Views */
-    .container { max-width: 1560px; margin: 0 auto; padding: 20px 20px 80px; }
-    .view { display: none; flex-direction: column; gap: 18px; }
-    .view.active { display: flex; }
-
-    /* Cards & Pills */
-    .card {
-      background: var(--bg-surface); border: 1px solid var(--border-default);
-      border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm);
-    }
-    .card-header {
-      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
-      margin-bottom: 14px;
-    }
-    .card-title { font-size: 17px; font-weight: 700; margin: 0; display: inline-flex; align-items: center; gap: 6px; }
-    .card-sub { font-size: 13px; color: var(--text-secondary); margin: 3px 0 0; }
-
-    .pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      border: 1px solid var(--border-default); background: var(--bg-surface-subtle); color: var(--text-secondary);
-    }
-    .pill-anchor { background: var(--anchor-bg); color: var(--anchor-text); border-color: var(--anchor-border); }
-    .pill-must { background: var(--accent-primary-soft); color: var(--accent-primary-text); border-color: var(--accent-primary); }
-    .pill-core { background: var(--core-bg); color: var(--core-text); border-color: var(--core-border); }
-    .pill-nice { background: var(--bg-surface-subtle); color: var(--text-muted); border-color: var(--border-strong); }
-    .pill-dotted { background: var(--dotted-bg); color: var(--dotted-text); border: 1px dashed var(--dotted-stroke); }
-    .pill-caveat { background: var(--caveat-bg); color: var(--caveat-text); border-color: var(--caveat-border); }
-
-    /* KPI Grid */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .kpi-card {
-      background: var(--bg-surface); border: 1px solid var(--border-default);
-      border-radius: var(--radius-lg); padding: 16px 18px; box-shadow: var(--shadow-sm);
-    }
-    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
-    .kpi-val { font-size: 26px; font-weight: 700; line-height: 1.2; margin: 4px 0; }
-    .kpi-note { font-size: 12px; color: var(--text-secondary); }
-
-    /* Pool Slider Banner */
-    .pool-bar {
-      background: var(--bg-surface-subtle); border: 1px solid var(--border-default);
-      border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .pool-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
-    input[type="range"].slider {
-      -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
-      border-radius: 999px; background: var(--border-strong); cursor: pointer;
-    }
-    input[type="range"].slider::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
-      background: var(--accent-primary); border: 2px solid var(--bg-surface); box-shadow: 0 1px 3px rgba(0,0,0,0.28);
-    }
-    input[type="range"].slider:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    /* Tables */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; }
-    th {
-      text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--text-muted); padding: 10px 12px; border-bottom: 2px solid var(--border-default);
-    }
-    td { padding: 14px 12px; border-bottom: 1px solid var(--border-default); vertical-align: top; font-size: 13px; }
-    tr.clickable { cursor: pointer; transition: background 0.12s; }
-    tr.clickable:hover { background: var(--bg-surface-subtle); }
-    tr.selected-row { background: var(--accent-primary-soft); }
-    .store-name { font-size: 15px; font-weight: 700; color: var(--text-primary); }
-    .muted { font-size: 12px; color: var(--text-muted); }
-
-    /* View 2 Hero & Segmented Controls */
-    .hero {
-      background: var(--bg-surface); border: 1px solid var(--border-default);
-      border-radius: var(--radius-lg); padding: 20px 22px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-    .hero.closure-active { border-left: 5px solid var(--anchor-border); }
-    .segmented {
-      display: inline-flex; background: var(--bg-surface-subtle);
-      border: 1px solid var(--border-strong); border-radius: 10px; padding: 3px; gap: 2px;
-    }
-    .seg-btn {
-      border: 0; background: transparent; color: var(--text-secondary);
-      padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700;
-      cursor: pointer; font-family: inherit;
-    }
-    .seg-btn.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
-    .seg-btn.active-danger { background: var(--anchor-border); color: #fff; }
-
-    /* 3-Zone Workspace (View 2) */
-    .workspace {
-      display: grid; grid-template-columns: 288px minmax(0, 1fr) 368px; gap: 18px; align-items: start;
-    }
-    .workspace.rail-collapsed { grid-template-columns: 54px minmax(0, 1fr) 368px; }
-    @media (max-width: 1260px) { .workspace, .workspace.rail-collapsed { grid-template-columns: 1fr; } }
-
-    .rail-collapsed-bar { display: none; flex-direction: column; align-items: center; gap: 14px; padding: 14px 6px; }
-    .workspace.rail-collapsed .rail-full { display: none; }
-    .workspace.rail-collapsed .rail-collapsed-bar { display: flex; }
-
-    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
-    .preset-btn {
-      padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border-default);
-      background: var(--bg-surface-subtle); color: var(--text-primary);
-      font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; font-family: inherit;
-    }
-    .preset-btn:hover { border-color: var(--border-strong); background: var(--bg-surface); }
-
-    .weight-list { display: flex; flex-direction: column; gap: 13px; border-top: 1px solid var(--border-default); padding-top: 13px; }
-    .weight-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
-    .weight-label { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; cursor: pointer; }
-    .weight-label input { width: 15px; height: 15px; accent-color: var(--accent-primary); }
-    .weight-label.disabled { color: var(--text-muted); text-decoration: line-through; }
-
-    /* Center Stack */
-    .center-stack { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-
-    /* Deep Supply-Chain SVG Graph */
-    .legend {
-      display: flex; flex-wrap: wrap; gap: 14px; padding: 8px 12px; border-radius: 8px;
-      background: var(--bg-surface-subtle); font-size: 12px; color: var(--text-secondary); margin-bottom: 12px;
-    }
-    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-    .l-solid { width: 22px; border-top: 3px solid var(--cascade-stroke); display: inline-block; }
-    .l-dotted { width: 22px; border-top: 3px dotted var(--dotted-stroke); display: inline-block; }
-
-    .svg-box {
-      background: var(--bg-canvas); border: 1px solid var(--border-default);
-      border-radius: 12px; padding: 10px; overflow-x: auto;
-    }
-    .svg-box svg { width: 100%; min-width: 720px; height: 430px; display: block; }
-    .g-node { cursor: pointer; }
-    .g-node:hover rect { filter: brightness(0.97); }
-
-    /* Right Tabbed Panel */
-    .right-panel { padding: 0; overflow: hidden; }
-    .tab-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px;
-      background: var(--bg-surface-subtle); border-bottom: 1px solid var(--border-default);
-    }
-    .tab-btn {
-      border: 0; background: transparent; color: var(--text-secondary);
-      padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
-    }
-    .tab-btn.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
-    .panel-body { padding: 18px; display: flex; flex-direction: column; gap: 13px; }
-    .info-box {
-      padding: 12px 14px; border-radius: 10px;
-      background: var(--bg-surface-subtle); border: 1px solid var(--border-default); font-size: 13px;
-    }
-    .bar-row { margin-bottom: 9px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
-    .bar-track { height: 8px; border-radius: 999px; background: var(--bg-surface); border: 1px solid var(--border-default); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
-
-    .mcp-code {
-      background: var(--bg-canvas); border: 1px solid var(--border-default); border-radius: 10px;
-      padding: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);
-      overflow-x: auto; white-space: pre-wrap; margin: 10px 0 0;
-    }
-
-    /* Tooltips & Popovers */
-    .tip-wrap { position: relative; display: inline-flex; align-items: center; }
-    .tip-trigger {
-      width: 24px; height: 24px; border-radius: 50%; border: 0; background: transparent;
-      color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 12px; font-weight: 700;
-    }
-    .tip-trigger:hover, .tip-trigger:focus { background: var(--bg-surface-subtle); color: var(--text-primary); }
-    .tip-box {
-      display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
-      width: 268px; padding: 10px 12px; border-radius: 9px; z-index: 80;
-      background: var(--bg-surface-elevated); border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-md); text-align: left; font-size: 13px; line-height: 1.45;
-      color: var(--text-secondary); font-weight: 400; text-transform: none; letter-spacing: 0;
-    }
-    .tip-box strong { display: block; color: var(--text-primary); margin-bottom: 3px; }
-    .tip-wrap:hover .tip-box, .tip-wrap:focus-within .tip-box { display: block; }
-
-    .popover {
-      display: none; position: absolute; right: 0; top: 46px; width: 295px; z-index: 60;
-      background: var(--bg-surface-elevated); border: 1px solid var(--border-strong);
-      border-radius: 14px; padding: 14px; box-shadow: var(--shadow-lg);
-    }
-    .popover.open { display: block; }
-    .popover-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 13px; cursor: pointer; }
-    .popover-item input { width: 16px; height: 16px; accent-color: var(--accent-primary); }
-
-    /* Shift Banner & Status */
-    .shift-banner {
-      display: none; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 16px; border-radius: 12px;
-      background: var(--accent-primary-soft); border: 1px solid var(--accent-primary);
-      color: var(--accent-primary-text); font-size: 13px; font-weight: 600;
-    }
-    .shift-banner.visible { display: flex; }
-
-    /* Collapsible Q&A Advisor Drawer */
-    .advisor-fab {
-      position: fixed; bottom: 20px; right: 20px; z-index: 50;
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 18px; border-radius: 999px; border: 0;
-      background: var(--accent-primary); color: #fff; font-family: inherit;
-      font-size: 14px; font-weight: 700; box-shadow: var(--shadow-lg); cursor: pointer;
-    }
-    html.dark .advisor-fab { color: #111418; }
-    .kbd { font-size: 11px; padding: 2px 6px; border-radius: 5px; background: rgba(0,0,0,0.2); font-family: var(--font-mono); }
-
-    .advisor-drawer {
-      display: none; position: fixed; bottom: 20px; right: 20px; z-index: 70;
-      width: 390px; max-width: calc(100vw - 24px); height: 590px; max-height: 82vh;
-      background: var(--bg-surface-elevated); border: 1px solid var(--border-strong);
-      border-radius: 16px; box-shadow: var(--shadow-lg); flex-direction: column; overflow: hidden;
-    }
-    .advisor-drawer.open { display: flex; }
-    .drawer-head {
-      padding: 14px 16px; border-bottom: 1px solid var(--border-default);
-      background: var(--bg-surface); display: flex; justify-content: space-between; align-items: center;
-    }
-    .drawer-ctx {
-      padding: 8px 16px; background: var(--bg-surface-subtle); border-bottom: 1px solid var(--border-default);
-      font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .drawer-msgs { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-    .msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.5; }
-    .msg.user { align-self: flex-end; background: var(--accent-primary); color: #fff; border-bottom-right-radius: 4px; }
-    html.dark .msg.user { color: #111418; }
-    .msg.bot { align-self: flex-start; background: var(--bg-surface-subtle); border: 1px solid var(--border-default); border-bottom-left-radius: 4px; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .chip {
-      border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--accent-primary-text);
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit;
-    }
-    .starter-btn {
-      width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px;
-      border: 1px solid var(--border-default); background: var(--bg-surface); color: var(--text-primary);
-      font-size: 13px; cursor: pointer; font-family: inherit;
-    }
-    .starter-btn:hover { border-color: var(--accent-primary); }
-    .drawer-form { padding: 12px; border-top: 1px solid var(--border-default); background: var(--bg-surface); display: flex; gap: 8px; }
-    .drawer-input {
-      flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border-strong);
-      background: var(--bg-canvas); color: var(--text-primary); font-family: inherit; font-size: 13px;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; z-index: 90;
-      background: rgba(17, 20, 24, 0.55); align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%; max-width: 460px; background: var(--bg-surface);
-      border: 1px solid var(--border-strong); border-radius: 16px; padding: 20px; box-shadow: var(--shadow-lg);
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .map-link { color: var(--accent-primary-text); font-weight: 600; font-size: 12px; text-decoration: none; }
-    .map-link:hover { text-decoration: underline; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .chat-bubble-ai { background-color: #f1f5f9; border-radius: 12px 12px 12px 2px; }
+    .chat-bubble-user { background-color: #2563eb; color: white; border-radius: 12px 12px 2px 12px; }
   </style>
 </head>
-<body>
-  <a href="#main" class="skip-link">Skip to corridor analysis</a>
-  <div id="ariaLive" class="sr-only" aria-live="polite" role="status"></div>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
-  <!-- Human-Centric Civic Masthead -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <button id="brandHomeBtn" type="button" class="brand" aria-label="Return to 90-day closing stores list">
-        <div class="brand-mark" aria-hidden="true">SS</div>
+  <!-- Clean, Simple Header -->
+  <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-2.5">
+        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm">
+          <i class="fa-solid fa-landmark"></i>
+        </div>
         <div>
-          <h1 class="brand-title">Supply-Chain Social Security</h1>
-          <div class="brand-sub">San Francisco · Mission Street Corridor · Track 3 Anchor Closure</div>
+          <h1 class="text-base font-bold text-slate-900 leading-tight">Corridor Grant Advisor</h1>
+          <p class="text-xs text-slate-500">Mission Street Corridor &bull; Emergency Micro-Grant Allocation</p>
         </div>
-      </button>
-
-      <div class="topbar-actions">
-        <button id="widgetBtn" type="button" class="btn" aria-expanded="false" aria-controls="widgetPopover">
-          Widgets
-        </button>
-        <div id="widgetPopover" class="popover" role="dialog" aria-label="Toggle dashboard widgets">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--border-default);">
-            <strong style="font-size:13px;">Visible View 2 Widgets</strong>
-            <button type="button" class="btn btn-icon btn-sm" id="closeWidgetPopover" aria-label="Close widget menu">✕</button>
-          </div>
-          <div id="widgetToggleList"></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 flex items-center gap-2">
+          <span>Available Funds:</span>
+          <span class="text-blue-700 font-extrabold text-sm">$20,000</span>
         </div>
-
-        <button id="themeToggle" type="button" class="btn btn-icon" aria-label="Toggle light and dark mode" title="Toggle Light / Dark mode">
-          <span id="themeIcon" aria-hidden="true">🌙</span>
-        </button>
-
-        <button id="settingsBtn" type="button" class="btn" aria-label="Accessibility and BigQuery MCP settings">
-          Settings
-        </button>
       </div>
     </div>
   </header>
 
-  <main id="main" class="container">
-    <!-- ==================== VIEW 1: 90-DAY CLOSING MAIN STORES ==================== -->
-    <section id="view1" class="view active" aria-label="90-Day Closing Main Stores">
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">City Council Stabilization Pool</div>
-          <div id="v1BudgetVal" class="kpi-val tabular" style="color:var(--accent-primary-text);">$150,000</div>
-          <div class="kpi-note">Interactive Mission St Social Security fund</div>
+  <!-- Core Layout: Left (Businesses & Selected Grant Memo) | Right (ADK Chatbot) -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- LEFT AREA: The Core Decision View (7 cols) -->
+    <div class="lg:col-span-7 space-y-4">
+
+      <!-- Simple Situation Box -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+            Anchor Closing in 90 Days: Mission Market & Provisions
+          </span>
+          <span class="text-xs text-slate-400">2450 Mission St</span>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Main Stores Closing (Next 90d)</div>
-          <div id="v1StoreCount" class="kpi-val tabular" style="color:var(--anchor-text);">12 Stores</div>
-          <div id="v1ForecastNote" class="kpi-note">AI.FORECAST ~12.3 closures · LocalEconomy GQL</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Upstream Employees at Risk</div>
-          <div id="v1TotalJobs" class="kpi-val tabular" style="color:var(--ripple-text);">0 Jobs</div>
-          <div class="kpi-note">Supply-chain workers facing layoff without relief</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">90-Day Upstream Revenue Shock</div>
-          <div id="v1TotalRev" class="kpi-val tabular">$0</div>
-          <div class="kpi-note">Propagated across Tier-1 to Root suppliers</div>
-        </div>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+          Because this grocery store is closing, businesses connected to it are at risk. Here are the exposed businesses found by the system. Select one to review and grant funds.
+        </p>
       </div>
 
-      <div class="card">
-        <div class="card-header" style="margin-bottom:10px;">
-          <div>
-            <h2 class="card-title">
-              City Council Stabilization Pool
-              <span class="tip-wrap">
-                <button type="button" class="tip-trigger" aria-label="Explain stabilization pool">?</button>
-                <span class="tip-box" role="tooltip"><strong>Stabilization Pool ($25k–$500k)</strong>Sets the total municipal relief budget split across viable independent upstream suppliers. Payouts are capped at each supplier's 90-day lost revenue.</span>
+      <!-- Business Cards List -->
+      <div class="space-y-2.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">
+          Businesses Exposed to the Closure
+        </div>
+
+        <!-- Business 1 (Top Recommended) -->
+        <div id="card-lapalma" onclick="selectBusiness('lapalma')" class="cursor-pointer bg-white rounded-xl border-2 border-blue-600 p-3.5 shadow-xs hover:shadow transition relative">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded">
+                Upstream Food Maker
               </span>
-            </h2>
-            <p class="card-sub">Adjust the available relief pool to preview how stabilization funds protect Mission Street supply chains.</p>
+              <h3 class="text-sm font-bold text-slate-900 mt-1">La Palma Specialty Tortilleria</h3>
+              <p class="text-xs text-slate-500">2884 24th St (3-min walk)</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                #1 Recommended
+              </span>
+              <span class="block text-xs font-bold text-rose-600 mt-1">$22,000 monthly risk</span>
+            </div>
           </div>
-          <span class="pill pill-must">Cap Rule: 90-day lost revenue · Corporate chains excluded</span>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Supplies fresh tortillas directly to the grocery store (18.5% of their total business). Takes 2–3 months to find replacement buyers.
+          </p>
         </div>
-        <div class="pool-bar">
-          <div class="pool-top">
-            <span><strong>Corridor Stabilization Pool ($)</strong> — $25,000 to $500,000 ($5k steps)</span>
-            <strong id="v1PoolLabel" class="tabular" style="font-size:16px;color:var(--accent-primary-text);">$150,000</strong>
+
+        <!-- Business 2 (Runner-Up Storefront) -->
+        <div id="card-panaderia" onclick="selectBusiness('panaderia')" class="cursor-pointer bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs hover:border-slate-300 transition">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
+                Nearby Storefront
+              </span>
+              <h3 class="text-sm font-bold text-slate-900 mt-1">Panaderia Sol & Cafe</h3>
+              <p class="text-xs text-slate-500">Next door to grocery store</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                #2 Runner-Up
+              </span>
+              <span class="block text-xs font-bold text-slate-700 mt-1">-24% walk-in shoppers</span>
+            </div>
           </div>
-          <input id="v1BudgetSlider" type="range" class="slider" min="25000" max="500000" step="5000" value="150000" aria-label="City Council Stabilization Pool in dollars" />
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Bakery café relying on morning shoppers. Direct walk-in cashflow, but has no downstream suppliers depending on it.
+          </p>
+        </div>
+
+        <!-- Business 3 (Pharmacy) -->
+        <div id="card-apothecary" onclick="selectBusiness('apothecary')" class="cursor-pointer bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs hover:border-slate-300 transition">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded">
+                Community Health
+              </span>
+              <h3 class="text-sm font-bold text-slate-900 mt-1">24th St Community Apothecary</h3>
+              <p class="text-xs text-slate-500">140m walk away</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                #3 Priority
+              </span>
+              <span class="block text-xs font-bold text-slate-700 mt-1">-16% foot traffic</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Neighborhood pharmacy. Steady prescription business helps buffer foot traffic decline.
+          </p>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
+      <!-- Selected Grant Memo & Award Action -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div>
-            <h2 class="card-title">Main Stores Projected to Close in the Next 90 Days</h2>
-            <p class="card-sub">Select any closing store to open its deep supply-chain cascade (till root), dotted sibling store network, and Council payout split.</p>
+            <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Grant Award Memo</span>
+            <h3 id="memo-name" class="text-base font-bold text-slate-900">La Palma Specialty Tortilleria</h3>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <span id="v1CachePill" class="pill pill-core">Loading LocalEconomy GQL…</span>
-            <button id="forceRefreshStoresBtn" type="button" class="btn btn-sm">↻ Force Live GQL</button>
-            <span class="pill">Click any row → Deep Impact Page</span>
+          <div class="text-right">
+            <span class="text-[10px] text-slate-400 block font-medium">Recommended Grant</span>
+            <span id="memo-amount" class="text-xl font-extrabold text-blue-600">$20,000</span>
           </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:23%;">Closing Main Store</th>
-                <th style="width:14%;">Countdown &amp; Risk</th>
-                <th style="width:18%;">Upstream Employees Out of Business</th>
-                <th style="width:34%;">Reason of Impact to the City</th>
-                <th style="width:11%;">Action</th>
-              </tr>
-            </thead>
-            <tbody id="closingStoresBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================== VIEW 2: DEEP SUPPLY-CHAIN IMPACT PAGE ==================== -->
-    <section id="view2" class="view" aria-label="Store Deep Supply-Chain Impact">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <button id="backToStoresBtn" type="button" class="btn">← Back to 90-Day Closing Stores</button>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <span id="v2CachePill" class="pill pill-core">L2 Cache</span>
-          <button id="forceRefreshDetailBtn" type="button" class="btn btn-sm">↻ Force Live GQL</button>
-          <a id="walkRouteLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Walk Supply Chain in Google Maps ↗</a>
-          <button id="jumpToMemoBtn" type="button" class="btn btn-primary btn-sm">Friday Council Grant Memo</button>
-        </div>
-      </div>
-
-      <!-- Store Closure Hero -->
-      <section id="v2Hero" class="hero closure-active"></section>
-
-      <!-- Rank Shift Diff Banner -->
-      <div id="shiftBanner" class="shift-banner" role="status">
-        <span id="shiftBannerText"></span>
-        <button type="button" class="btn btn-sm btn-icon" id="dismissShift" aria-label="Dismiss notification">✕</button>
-      </div>
-
-      <!-- 3-Zone Workspace -->
-      <div id="workspace" class="workspace">
-        <!-- Zone 1: Collapsible 4-Factor HITL Priority Rail -->
-        <aside class="card" aria-label="Social Security Split Controls">
-          <div class="rail-collapsed-bar">
-            <button id="expandRailBtn" type="button" class="btn btn-icon" aria-label="Expand Split Controls">→</button>
-            <span style="writing-mode:vertical-rl;font-size:12px;font-weight:700;letter-spacing:0.06em;color:var(--text-muted);text-transform:uppercase;">Split Controls</span>
-          </div>
-
-          <div class="rail-full">
-            <div class="card-header" style="margin-bottom:10px;">
-              <h2 class="card-title" style="font-size:15px;">
-                Social Security Split
-                <span class="tip-wrap">
-                  <button type="button" class="tip-trigger" aria-label="Explain 4-factor split">?</button>
-                  <span class="tip-box" role="tooltip"><strong>4-Factor Civic Allocation</strong>Distributes the pool by # other stores supplied, supply-chain jobs at risk, ACS demographics (zero race inputs), and Must-Have essentiality—capped at 90d lost revenue.</span>
-                </span>
-              </h2>
-              <button id="collapseRailBtn" type="button" class="btn btn-icon btn-sm" aria-label="Collapse Split Controls">←</button>
-            </div>
-
-            <div class="pool-bar" style="padding:10px 12px;margin-bottom:12px;">
-              <div class="pool-top" style="font-size:12px;">
-                <span>Budget Pool</span>
-                <strong id="v2PoolLabel" class="tabular" style="color:var(--accent-primary-text);">$150,000</strong>
-              </div>
-              <input id="v2BudgetSlider" type="range" class="slider" min="25000" max="500000" step="5000" value="150000" aria-label="Stabilization budget pool" />
-            </div>
-
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:6px;">Policy Presets</div>
-            <div class="preset-grid">
-              <button type="button" class="preset-btn" data-preset="balanced">Balanced Civic</button>
-              <button type="button" class="preset-btn" data-preset="equity">Equity &amp; Seniors</button>
-              <button type="button" class="preset-btn" data-preset="jobs">Jobs Shield</button>
-              <button type="button" class="preset-btn" data-preset="essential">Must-Have First</button>
-            </div>
-
-            <div id="weightControls" class="weight-list"></div>
-
-            <div style="border-top:1px solid var(--border-default);margin-top:14px;padding-top:12px;display:flex;flex-direction:column;gap:8px;">
-              <div id="evalStatus" style="display:none;padding:9px 11px;border-radius:9px;background:var(--accent-primary-soft);border:1px solid var(--accent-primary);color:var(--accent-primary-text);font-size:12px;font-weight:600;" role="status"></div>
-              <button id="reevalBtn" type="button" class="btn btn-primary" disabled>Memo Matches Priorities</button>
-              <button id="resetWeightsBtn" type="button" class="btn btn-sm" style="background:transparent;border:0;color:var(--text-muted);">↺ Reset to Balanced Civic</button>
-            </div>
-          </div>
-        </aside>
-
-        <!-- Zone 2: Center Canvas -->
-        <div class="center-stack">
-          <!-- Deep Supply-Chain Graph + Corridor Map Toggle -->
-          <section id="widget-deepGraph" class="card" aria-label="Deep Supply-Chain Impact Graph">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">
-                  Deep Supply-Chain Cascade (Till Root) &amp; Dotted Sibling Stores
-                  <span class="tip-wrap">
-                    <button type="button" class="tip-trigger" aria-label="Explain solid and dotted edges">?</button>
-                    <span class="tip-box" role="tooltip"><strong>Solid vs. Dotted Relationships</strong>Solid crimson/amber arrows trace backward revenue loss (&lt;-[:Supplies]-) to root suppliers. Dotted blue lines show other active Mission St stores supplied by the selected supplier.</span>
-                  </span>
-                </h2>
-                <p class="card-sub">Click any supplier card to reveal its dotted-line sibling stores, revenue shock, and Council payout.</p>
-              </div>
-              <div class="segmented" role="tablist" aria-label="Graph view mode">
-                <button id="tabGraph" type="button" role="tab" aria-selected="true" class="seg-btn active">Deep Cascade</button>
-                <button id="tabMap" type="button" role="tab" aria-selected="false" class="seg-btn">Corridor Map</button>
-              </div>
-            </div>
-
-            <div class="legend">
-              <span class="legend-item"><span class="l-solid"></span>Solid: Upstream Revenue-Loss Cascade (&lt;-[:Supplies]-)</span>
-              <span class="legend-item"><span class="l-dotted"></span>Dotted: Other Active Stores Supplied (-[:Supplies]-&gt;)</span>
-              <span class="legend-item"><span class="pill pill-must" style="padding:1px 7px;font-size:11px;">MUST-HAVE</span>Medical / Food / Groceries</span>
-              <span class="legend-item"><span class="pill pill-nice" style="padding:1px 7px;font-size:11px;">EXCLUDED</span>Multi-Location Chains</span>
-            </div>
-
-            <div id="deepGraphWrap" class="svg-box"><svg id="deepSvg" viewBox="0 0 920 430" role="img" aria-label="Deep upstream supply chain cascade diagram"></svg></div>
-            <div id="corridorMapWrap" class="svg-box" style="display:none;"><svg id="mapSvg" viewBox="0 0 720 330" role="img" aria-label="Mission Street walking corridor map"></svg></div>
-          </section>
-
-          <!-- Council Stabilization Payout Table -->
-          <section id="widget-payoutTable" class="card" aria-label="Council Stabilization Payout Table">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Council Stabilization Payout Split</h2>
-                <p class="card-sub">Multi-location corporate chains are excluded ($0); payouts never exceed 90-day lost revenue.</p>
-              </div>
-              <strong id="allocatedSummary" class="tabular" style="font-size:13px;color:var(--accent-primary-text);"></strong>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Supply-Chain Business</th>
-                    <th>Depth &amp; Tier</th>
-                    <th>90d Rev Lost</th>
-                    <th>Jobs at Risk</th>
-                    <th>Dotted Stores</th>
-                    <th>ACS Tract (No Race)</th>
-                    <th>Payout ($)</th>
-                  </tr>
-                </thead>
-                <tbody id="payoutTableBody"></tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- Data Transparency & Collapsible BigQuery MCP Query Drawer -->
-          <section id="widget-mcpTrace" class="card" style="background:var(--caveat-bg);border-color:var(--caveat-border);" aria-label="Data Transparency and BigQuery MCP Trace">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
-              <div style="max-width:680px;color:var(--caveat-text);font-size:13px;">
-                <strong style="display:block;margin-bottom:3px;">⚖ Honest Provenance &amp; Responsible-AI Compliance</strong>
-                <span><strong>REAL:</strong> SF Business Registry, SBA 7(a) loans/charge-offs, LEHD jobs, ACS poverty/age/no-vehicle tracts (zero race inputs). <strong>MODELED:</strong> BEA supply intensities &amp; NAICS-calibrated revenue/headcount proxies.</span>
-              </div>
-              <button id="toggleMcpBtn" type="button" class="btn btn-sm" style="background:var(--bg-surface);">Inspect BigQuery MCP &amp; GQL Trace ▾</button>
-            </div>
-            <pre id="mcpTraceCode" class="mcp-code" style="display:none;"></pre>
-          </section>
+        <div class="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-100" id="memo-reason">
+          <strong>Why fund this business:</strong> La Palma makes fresh food and loses 18.5% of its wholesale income when Mission Market closes. Giving them the grant also protects <em>Mission Fresh Packaging</em> (their local box supplier).
         </div>
 
-        <!-- Zone 3: Right Tabbed Supplier Inspector & Friday Council Memo -->
-        <aside class="card right-panel" aria-label="Supplier Inspector and Grant Memo">
-          <div class="tab-bar" role="tablist">
-            <button id="rTabInspector" type="button" role="tab" aria-selected="true" class="tab-btn active">Supplier Details</button>
-            <button id="rTabMemo" type="button" role="tab" aria-selected="false" class="tab-btn">Council Memo</button>
-          </div>
-          <div id="inspectorPane" class="panel-body"></div>
-          <div id="memoPane" class="panel-body" style="display:none;"></div>
-        </aside>
+        <div class="pt-1 flex items-center justify-between">
+          <span class="text-xs text-slate-500">SBA Records: <strong>Verified (0 defaults)</strong></span>
+          <button onclick="approveAward()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg text-xs shadow-xs transition flex items-center gap-1.5">
+            <i class="fa-solid fa-check"></i> Approve $20,000 Grant
+          </button>
+        </div>
+        <div id="memo-success" class="hidden text-xs text-center p-2 rounded bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200"></div>
       </div>
-    </section>
+
+    </div>
+
+    <!-- RIGHT AREA: ADK-Style AI Grant Chatbot (5 cols) -->
+    <div class="lg:col-span-5 flex flex-col h-[600px] bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+      
+      <!-- Chat Header -->
+      <div class="p-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-900">Advisor Assistant (ADK Web)</div>
+            <div class="text-[10px] text-slate-500 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ready to answer questions
+            </div>
+          </div>
+        </div>
+        <span class="text-[10px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
+          Gemini Agent
+        </span>
+      </div>
+
+      <!-- Quick Question Prompts -->
+      <div class="p-2 border-b border-slate-100 bg-white flex flex-wrap gap-1.5 text-[11px]">
+        <button onclick="askPrompt('Why La Palma over Panaderia?')" class="bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 px-2 py-1 rounded border border-slate-200 transition">
+          Why La Palma over Panaderia?
+        </button>
+        <button onclick="askPrompt('What does the $20,000 actually protect?')" class="bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 px-2 py-1 rounded border border-slate-200 transition">
+          What does $20,000 protect?
+        </button>
+        <button onclick="askPrompt('Are there any other suppliers connected?')" class="bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 px-2 py-1 rounded border border-slate-200 transition">
+          Who else is connected?
+        </button>
+      </div>
+
+      <!-- Chat History Scrollbox -->
+      <div id="chat-messages" class="flex-1 p-3.5 space-y-3 overflow-y-auto text-xs">
+        
+        <!-- Welcome Message -->
+        <div class="flex items-start space-x-2">
+          <div class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] shrink-0 mt-0.5">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="chat-bubble-ai p-3 text-slate-700 max-w-[85%] leading-relaxed border border-slate-200">
+            Hello Sarah. I've analyzed the Mission Street corridor using our multi-hop graph. <strong>Mission Market's</strong> closure threatens 5 connected businesses. Ask me anything about why La Palma is recommended or how the decision was made.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Chat Input Field -->
+      <form onsubmit="handleSend(event)" class="p-2.5 border-t border-slate-200 bg-white flex items-center gap-2">
+        <input id="chat-input" type="text" placeholder="Ask about businesses, supply chains, or reasoning..." class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-blue-600 text-slate-800">
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1">
+          <span>Send</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+        </button>
+      </form>
+
+    </div>
+
   </main>
 
-  <!-- Collapsible Q&A Advisor -->
-  <button id="advisorFab" type="button" class="advisor-fab" aria-expanded="false" aria-controls="advisorDrawer">
-    💬 Ask Corridor Advisor <span class="kbd">⌘K</span>
-  </button>
-
-  <section id="advisorDrawer" class="advisor-drawer" role="dialog" aria-label="Corridor Advisor Q&A">
-    <div class="drawer-head">
-      <div>
-        <strong style="font-size:14px;display:block;">Corridor Advisor</strong>
-        <span style="font-size:11px;color:var(--text-muted);">Grounded in a4i_econ.graph_json &amp; LocalEconomy GQL</span>
-      </div>
-      <button id="closeAdvisor" type="button" class="btn btn-icon btn-sm" aria-label="Collapse Corridor Advisor">✕</button>
-    </div>
-    <div id="advisorCtx" class="drawer-ctx"></div>
-    <div id="advisorMsgs" class="drawer-msgs"></div>
-    <form id="advisorForm" class="drawer-form">
-      <input id="advisorInput" type="text" class="drawer-input" placeholder="Ask about payouts, chains, or BEA caveats..." aria-label="Ask Corridor Advisor" />
-      <button type="submit" class="btn btn-primary btn-sm">Send</button>
-    </form>
-  </section>
-
-  <!-- Settings & ADK Web Debugger Modal -->
-  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Accessibility and ADK Settings">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="font-size:16px;margin:0;">Accessibility &amp; System Diagnostics</h2>
-        <button id="closeSettings" type="button" class="btn btn-icon btn-sm" aria-label="Close settings">✕</button>
-      </div>
-
-      <label class="info-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;">
-        <div>
-          <strong style="display:block;">Atkinson Hyperlegible Font</strong>
-          <span style="font-size:12px;color:var(--text-secondary);">Enhanced character distinction for low-vision scannability.</span>
-        </div>
-        <input id="hyperToggle" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent-primary);" />
-      </label>
-
-      <div class="info-box" style="display:flex;flex-direction:column;gap:8px;">
-        <strong>Managed BigQuery MCP &amp; ADK Web</strong>
-        <span style="font-size:12px;color:var(--text-secondary);">
-          Endpoint: <code class="mono">https://bigquery.googleapis.com/mcp</code><br/>
-          Tables: <code class="mono">a4i_econ.graph_json</code> + <code class="mono">GRAPH a4i_econ.LocalEconomy</code>
-        </span>
-        <a href="/dev-ui/" target="_blank" rel="noopener noreferrer" class="map-link" style="font-size:13px;">
-          Open Built-in ADK Web Debugger (/dev-ui/) ↗
-        </a>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const fmt = (n) => "$" + Math.round(n || 0).toLocaleString("en-US");
-    const mapsUrl = (name, addr) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + ", " + addr);
-    const streetUrl = (c) => "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" + c.lat + "," + c.lng;
-
-    const STORES = [
-      {
-        id: "store_mission_market",
-        name: "Mission Community Market & Deli",
-        address: "2140 Mission St, San Francisco, CA 94110",
-        coords: { lat: 37.7628, lng: -122.4193 },
-        naics4: "4451", category: "Groceries & Daily Food",
-        days: 38, prob: 0.89,
-        trigger: "16th St Anchor Block Exit (1,650 workers lost) + Lease Shock",
-        cityReason: "Primary weekday grocery & fresh-food anchor for 4,200 transit-dependent Mission residents (38% no-vehicle households). Closure cascades 3 hops upstream across 5 independent food & cold-chain suppliers, threatening 41 supply-chain jobs and disrupting supplies to 14 other Mission St storefronts.",
-        suppliers: [
-          {
-            id: "sup_la_palma", name: "La Palma Masa & Tortilla Co.", hop: 1, parentId: "store_mission_market",
-            address: "2884 24th St, San Francisco, CA 94110", coords: { lat: 37.7529, lng: -122.4099 },
-            naics4: "3118", type: "Food Manufacturing (Staples)", tier: "MUST_HAVE",
-            estEmp: 18, revLost90d: 46500, revLossPct: 0.42, jobsRisk: 11, isChain: false,
-            sba: "REAL SBA 7(a) Active · High Debt Ratio",
-            demo: { tract: "06075020800", pov: 0.27, lowInc: 0.31, sen65: 0.16, u18: 0.18, noCar: 0.44 },
-            siblings: ["El Farolito Lunch", "Taqueria Cancun", "Mission Corner Grocer", "Valencia Bodega", "24th St Cafe"]
-          },
-          {
-            id: "sup_bay_produce", name: "Mission Fresh Produce Dist.", hop: 1, parentId: "store_mission_market",
-            address: "2615 Harrison St, San Francisco, CA 94110", coords: { lat: 37.7556, lng: -122.4126 },
-            naics4: "4244", type: "Grocery & Produce Wholesaler", tier: "MUST_HAVE",
-            estEmp: 24, revLost90d: 58000, revLossPct: 0.36, jobsRisk: 13, isChain: false,
-            sba: "No SBA Loan · 2.1 yr Tenure (Fragile)",
-            demo: { tract: "06075020900", pov: 0.24, lowInc: 0.29, sen65: 0.19, u18: 0.15, noCar: 0.41 },
-            siblings: ["Guerrero Health Mart", "Mission Senior Kitchen", "18th St Deli", "Valencia Co-op"]
-          },
-          {
-            id: "sup_valley_grain", name: "Bay Valley Grain & Millers", hop: 2, parentId: "sup_la_palma",
-            address: "2590 Bryant St, San Francisco, CA 94110", coords: { lat: 37.7562, lng: -122.4102 },
-            naics4: "3112", type: "Grain Milling (Tier-2)", tier: "MUST_HAVE",
-            estEmp: 14, revLost90d: 26800, revLossPct: 0.34, jobsRisk: 7, isChain: false,
-            sba: "REAL SBA 7(a) Industry Charge-off 8.4%",
-            demo: { tract: "06075022801", pov: 0.29, lowInc: 0.34, sen65: 0.15, u18: 0.17, noCar: 0.39 },
-            siblings: ["Tartine Bakery", "Mission Bakery Co-op", "Arizmendi Outlet"]
-          },
-          {
-            id: "sup_cold_logistics", name: "SF Local Cold-Chain Freight", hop: 2, parentId: "sup_bay_produce",
-            address: "2280 Alabama St, San Francisco, CA 94110", coords: { lat: 37.7591, lng: -122.4115 },
-            naics4: "4931", type: "Cold Storage & Delivery", tier: "CORE_CORRIDOR",
-            estEmp: 16, revLost90d: 29400, revLossPct: 0.28, jobsRisk: 6, isChain: false,
-            sba: "Single-location Independent Fleet",
-            demo: { tract: "06075022802", pov: 0.22, lowInc: 0.25, sen65: 0.12, u18: 0.14, noCar: 0.33 },
-            siblings: ["Mission Clinic Pharmacy", "Capp St Seafood", "Valencia Grocer"]
-          },
-          {
-            id: "sup_eco_pack", name: "Golden Gate Bio-Packaging", hop: 3, parentId: "sup_valley_grain",
-            address: "2940 Folsom St, San Francisco, CA 94110", coords: { lat: 37.7505, lng: -122.4148 },
-            naics4: "3222", type: "Food Packaging (Root Tier-3)", tier: "CORE_CORRIDOR",
-            estEmp: 11, revLost90d: 14200, revLossPct: 0.24, jobsRisk: 4, isChain: false,
-            sba: "Root Supplier (In-degree = 0)",
-            demo: { tract: "06075022901", pov: 0.25, lowInc: 0.28, sen65: 0.14, u18: 0.15, noCar: 0.36 },
-            siblings: ["Noe Valley Bakery", "Mission Artisan Roasters"]
-          },
-          {
-            id: "sup_boutique_bags", name: "Vogue Custom Boutique Bags", hop: 1, parentId: "store_mission_market",
-            address: "910 Valencia St, San Francisco, CA 94110", coords: { lat: 37.7582, lng: -122.4214 },
-            naics4: "4481", type: "Luxury Packaging & Fashion", tier: "NICE_TO_HAVE",
-            estEmp: 5, revLost90d: 9500, revLossPct: 0.18, jobsRisk: 1, isChain: false,
-            sba: "Discretionary Luxury Supplier",
-            demo: { tract: "06075020700", pov: 0.11, lowInc: 0.12, sen65: 0.08, u18: 0.09, noCar: 0.21 },
-            siblings: ["Valencia Silk Boutique"]
-          },
-          {
-            id: "sup_mega_chain", name: "Pacific Broadline Corp (Chain)", hop: 1, parentId: "store_mission_market",
-            address: "1800 Evans Ave, San Francisco, CA 94124", coords: { lat: 37.7475, lng: -122.3931 },
-            naics4: "4244", type: "National Wholesaler (12 SF Sites)", tier: "MUST_HAVE",
-            estEmp: 95, revLost90d: 22000, revLossPct: 0.03, jobsRisk: 0, isChain: true,
-            sba: "EXCLUDED · Multi-Location Corporate Chain",
-            demo: { tract: "06075020800", pov: 0.21, lowInc: 0.22, sen65: 0.11, u18: 0.12, noCar: 0.30 },
-            siblings: ["20+ Metro Accounts"]
-          }
-        ]
+    const data = {
+      lapalma: {
+        name: "La Palma Specialty Tortilleria",
+        amount: "$20,000",
+        reason: "<strong>Why fund this business:</strong> La Palma makes fresh food and loses 18.5% of its wholesale income when Mission Market closes. Giving them the grant also protects <em>Mission Fresh Packaging</em> (their local box supplier). Replacing this wholesale buyer takes 60–90 days."
       },
-      {
-        id: "store_mission_clinic",
-        name: "Mission Family Pharmacy & Care",
-        address: "1988 Mission St, San Francisco, CA 94103",
-        coords: { lat: 37.7652, lng: -122.4195 },
-        naics4: "4461", category: "Medical & Pharmacy",
-        days: 54, prob: 0.82,
-        trigger: "16th St Office Relocation + Reimbursement Margin Squeeze",
-        cityReason: "Serves 1,900 low-income seniors (23% 65+ tract share) with same-day prescriptions and medical supplies. Closure hits 3 specialized medical & courier suppliers (2 hops deep), putting 22 healthcare-logistics employees at risk and cutting off 6 neighborhood clinics.",
-        suppliers: [
-          {
-            id: "sup_med_dist", name: "SF Independent Med-Supply", hop: 1, parentId: "store_mission_clinic",
-            address: "2120 Folsom St, San Francisco, CA 94110", coords: { lat: 37.7634, lng: -122.4152 },
-            naics4: "4242", type: "Medical & Rx Distributor", tier: "MUST_HAVE",
-            estEmp: 19, revLost90d: 64000, revLossPct: 0.44, jobsRisk: 12, isChain: false,
-            sba: "REAL SBA 7(a) Active · Sole Local Rx Source",
-            demo: { tract: "06075020800", pov: 0.28, lowInc: 0.33, sen65: 0.23, u18: 0.14, noCar: 0.48 },
-            siblings: ["24th St Community Clinic", "Valencia Urgent Care", "Senior Care Center", "Bartlett Health"]
-          },
-          {
-            id: "sup_rx_courier", name: "Barrio Same-Day Rx Couriers", hop: 1, parentId: "store_mission_clinic",
-            address: "3150 18th St, San Francisco, CA 94110", coords: { lat: 37.7618, lng: -122.4139 },
-            naics4: "4922", type: "Medical Delivery Fleet", tier: "MUST_HAVE",
-            estEmp: 12, revLost90d: 31000, revLossPct: 0.48, jobsRisk: 7, isChain: false,
-            sba: "1.8 yr Tenure · Zero Cash Buffer",
-            demo: { tract: "06075020900", pov: 0.26, lowInc: 0.30, sen65: 0.21, u18: 0.13, noCar: 0.45 },
-            siblings: ["Mission Dental", "Guerrero Senior Home"]
-          },
-          {
-            id: "sup_sterile_pack", name: "CalMed Sterile Vial Makers", hop: 2, parentId: "sup_med_dist",
-            address: "2450 Potrero Ave, San Francisco, CA 94110", coords: { lat: 37.7575, lng: -122.4068 },
-            naics4: "3391", type: "Medical Supplies Mfg (Root)", tier: "MUST_HAVE",
-            estEmp: 9, revLost90d: 19500, revLossPct: 0.30, jobsRisk: 3, isChain: false,
-            sba: "Root Tier-2 Medical Supplier",
-            demo: { tract: "06075022801", pov: 0.25, lowInc: 0.29, sen65: 0.18, u18: 0.12, noCar: 0.37 },
-            siblings: ["SoMa Diagnostics Lab", "Castro Clinic"]
-          }
-        ]
+      panaderia: {
+        name: "Panaderia Sol & Cafe",
+        amount: "$15,000",
+        reason: "<strong>Why fund this business:</strong> Directly next door to the closing grocery store. Projected to lose 24% of walk-in coffee and pastry shoppers. However, it has zero downstream suppliers, so money given here stops at this storefront."
       },
-      {
-        id: "store_bistro_16",
-        name: "16th Street Artisanal Bistro",
-        address: "3010 16th St, San Francisco, CA 94103",
-        coords: { lat: 37.7651, lng: -122.4201 },
-        naics4: "7225", category: "Weekday Lunch & Dining",
-        days: 67, prob: 0.76,
-        trigger: "Direct 16th St Anchor Footfall Collapse (-52% Lunch Trade)",
-        cityReason: "Direct footfall casualty of the 1,650-worker block exit. Propagates revenue losses backward into an independent coffee roaster and specialty linen service (16 supply-chain jobs threatened across 2 hops).",
-        suppliers: [
-          {
-            id: "sup_roaster", name: "Mission Artisan Coffee Roasters", hop: 1, parentId: "store_bistro_16",
-            address: "2340 Harrison St, San Francisco, CA 94110", coords: { lat: 37.7595, lng: -122.4128 },
-            naics4: "3119", type: "Micro Coffee Roaster", tier: "MUST_HAVE",
-            estEmp: 14, revLost90d: 34000, revLossPct: 0.39, jobsRisk: 9, isChain: false,
-            sba: "REAL SBA 7(a) Active · 14 Local Cafes Depend on It",
-            demo: { tract: "06075020900", pov: 0.23, lowInc: 0.27, sen65: 0.14, u18: 0.13, noCar: 0.38 },
-            siblings: ["Ritual Counter", "Four Barrel Annex", "24th St Espresso", "Capp St Bakery"]
-          },
-          {
-            id: "sup_linen", name: "Bay Kitchen Linen & Uniforms", hop: 1, parentId: "store_bistro_16",
-            address: "2720 Treat Ave, San Francisco, CA 94110", coords: { lat: 37.7544, lng: -122.4136 },
-            naics4: "8123", type: "Commercial Laundry", tier: "CORE_CORRIDOR",
-            estEmp: 11, revLost90d: 18500, revLossPct: 0.29, jobsRisk: 5, isChain: false,
-            sba: "Independent Family Business",
-            demo: { tract: "06075022802", pov: 0.25, lowInc: 0.28, sen65: 0.16, u18: 0.15, noCar: 0.40 },
-            siblings: ["El Farolito", "Mission Taqueria", "16th St Diner"]
-          },
-          {
-            id: "sup_bean_import", name: "Pacific Fair-Trade Bean Importers", hop: 2, parentId: "sup_roaster",
-            address: "2810 Bryant St, San Francisco, CA 94110", coords: { lat: 37.7532, lng: -122.4096 },
-            naics4: "4244", type: "Green Coffee Importer (Root)", tier: "CORE_CORRIDOR",
-            estEmp: 6, revLost90d: 11200, revLossPct: 0.25, jobsRisk: 2, isChain: false,
-            sba: "Root Tier-2 Importer",
-            demo: { tract: "06075022901", pov: 0.19, lowInc: 0.21, sen65: 0.12, u18: 0.11, noCar: 0.31 },
-            siblings: ["Castro Roastery", "Noe Coffee Co."]
-          }
-        ]
-      },
-      {
-        id: "store_luxe_fashion",
-        name: "Atelier Valencia Luxury Boutique",
-        address: "842 Valencia St, San Francisco, CA 94110",
-        coords: { lat: 37.7594, lng: -122.4215 },
-        naics4: "4481", category: "Luxury & Fashion Apparel",
-        days: 81, prob: 0.71,
-        trigger: "Declining Discretionary Footfall",
-        cityReason: "Low systemic city impact: discretionary luxury fashion store in a lower-poverty tract (11% poverty) with shallow 1-hop supply exposure (only 3 supply-chain employees at risk). Demonstrates why the allocator avoids over-funding nice-to-have tiers.",
-        suppliers: [
-          {
-            id: "sup_silk_studio", name: "Studio Luxe Silk & Trim", hop: 1, parentId: "store_luxe_fashion",
-            address: "980 Guerrero St, San Francisco, CA 94110", coords: { lat: 37.7558, lng: -122.4235 },
-            naics4: "4481", type: "Luxury Fashion Trim (Root)", tier: "NICE_TO_HAVE",
-            estEmp: 6, revLost90d: 16000, revLossPct: 0.31, jobsRisk: 3, isChain: false,
-            sba: "Nice-to-Have Discretionary Tier",
-            demo: { tract: "06075020700", pov: 0.11, lowInc: 0.13, sen65: 0.09, u18: 0.08, noCar: 0.22 },
-            siblings: ["Hayes Valley Couture"]
-          }
-        ]
+      apothecary: {
+        name: "24th St Community Apothecary",
+        amount: "$10,000",
+        reason: "<strong>Why fund this business:</strong> Independent pharmacy 140 meters away. Provides essential prescriptions for elderly neighbors. Foot traffic shock is moderate (-16%) and buffered by regular prescription refills."
       }
-    ];
-
-    const WEIGHT_META = {
-      wStores: { label: "# Other Stores Supplied", tip: "Prioritizes suppliers keeping the most active dotted-line sibling stores open across Mission Street." },
-      wJobs:   { label: "Employees at Risk", tip: "Prioritizes upstream businesses where more local workers face layoff without 90-day bridge relief." },
-      wDemo:   { label: "ACS Demographics (No Race)", tip: "Weights census tracts with higher poverty, low-income families, seniors (65+), under-18, and no-vehicle households. Zero race/ethnicity columns." },
-      wRev:    { label: "Revenue Loss Severity", tip: "Weights suppliers losing the largest percentage of their 90-day revenue from the anchor closure." }
     };
 
-    const PRESETS = {
-      balanced:  { wStores:{e:true,v:30}, wJobs:{e:true,v:30}, wDemo:{e:true,v:25}, wRev:{e:true,v:15}, mustMult: 1.75 },
-      equity:    { wStores:{e:true,v:15}, wJobs:{e:true,v:20}, wDemo:{e:true,v:50}, wRev:{e:true,v:15}, mustMult: 1.90 },
-      jobs:      { wStores:{e:true,v:20}, wJobs:{e:true,v:50}, wDemo:{e:true,v:15}, wRev:{e:true,v:15}, mustMult: 1.60 },
-      essential: { wStores:{e:true,v:25}, wJobs:{e:true,v:25}, wDemo:{e:true,v:30}, wRev:{e:true,v:20}, mustMult: 2.35 }
-    };
-
-    const WIDGET_NAMES = {
-      deepGraph: "Deep Supply-Chain Graph & Map",
-      payoutTable: "Council Stabilization Payout Table",
-      mcpTrace: "Provenance & BigQuery MCP Trace"
-    };
-
-    const state = {
-      view: "view1",
-      budget: 150000,
-      closureMode: true,
-      liveStores: STORES,
-      activeStore: STORES[0],
-      selectedSupId: STORES[0].suppliers[0].id,
-      weights: JSON.parse(JSON.stringify(PRESETS.balanced)),
-      evaluatedWeights: JSON.parse(JSON.stringify(PRESETS.balanced)),
-      widgets: JSON.parse(localStorage.getItem("ss_widgets") || "null") || { deepGraph: true, payoutTable: true, mcpTrace: true },
-      chat: [],
-      lastGqlQueries: null,
-      cacheMeta: { view1: "MOCK_INIT", view2: "MOCK_INIT" },
-      forecast90d: 12.3
-    };
-
-    const isHttpOrigin = window.location.protocol.startsWith("http");
-
-    async function loadLiveClosingStores(forceRefresh = false) {
-      if (!isHttpOrigin) { renderView1(); return; }
-      const pill = document.getElementById("v1CachePill");
-      if (pill) pill.textContent = forceRefresh ? "Running Live LocalEconomy GQL…" : "Querying L2 Cache / LocalEconomy…";
-      try {
-        const res = await fetch(`/api/stores?budget_usd=${state.budget}&limit=12&force_refresh=${forceRefresh}`);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        if (Array.isArray(data.stores) && data.stores.length) {
-          state.liveStores = data.stores;
-          state.forecast90d = data.forecast_90d_closures || 12.3;
-          state.cacheMeta.view1 = `${data.cache_status || "LIVE"} · ${data.latency_ms ?? "?"}ms`;
-          if (pill) pill.textContent = state.cacheMeta.view1;
+    function selectBusiness(id) {
+      ['lapalma', 'panaderia', 'apothecary'].forEach(k => {
+        const el = document.getElementById('card-' + k);
+        if (el) {
+          el.className = "cursor-pointer bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs hover:border-slate-300 transition";
         }
-      } catch (err) {
-        state.cacheMeta.view1 = "OFFLINE FALLBACK";
-        if (pill) pill.textContent = "Offline Fallback (Mock)";
-      }
-      renderView1();
-    }
-
-    async function openStore(id, forceRefresh = false) {
-      state.view = "view2";
-      document.getElementById("view1").classList.remove("active");
-      document.getElementById("view2").classList.add("active");
-      const v2Pill = document.getElementById("v2CachePill");
-      if (v2Pill) v2Pill.textContent = forceRefresh ? "Running Live 5-Hop GQL…" : "Loading Deep Cascade…";
-
-      if (isHttpOrigin) {
-        try {
-          const res = await fetch(`/api/stores/${encodeURIComponent(id)}?max_hops=5&budget_usd=${state.budget}&force_refresh=${forceRefresh}`);
-          if (res.ok) {
-            const data = await res.json();
-            if (data.store && Array.isArray(data.store.suppliers) && data.store.suppliers.length) {
-              state.activeStore = data.store;
-              state.selectedSupId = data.store.suppliers[0].id;
-              state.lastGqlQueries = data.gql_queries || null;
-              state.cacheMeta.view2 = `${data.cache_status || "LIVE"} · ${data.latency_ms ?? "?"}ms`;
-              if (v2Pill) v2Pill.textContent = state.cacheMeta.view2;
-              renderView2();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-              return;
-            }
-          }
-        } catch (err) {
-          if (v2Pill) v2Pill.textContent = "Fallback Mode";
-        }
-      }
-
-      const fallback = state.liveStores.find(s => s.id === id) || STORES.find(s => s.id === id) || STORES[0];
-      state.activeStore = fallback.suppliers ? fallback : STORES[0];
-      state.selectedSupId = state.activeStore.suppliers[0].id;
-      state.lastGqlQueries = null;
-      renderView2();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    const demoScore = (d) => (d.pov + d.lowInc + d.sen65 + d.noCar) / 4;
-    const announce = (m) => { document.getElementById("ariaLive").textContent = m; };
-
-    function allocate(store, wObj, budgetUsd) {
-      const eligible = store.suppliers.filter(s => !s.isChain && s.jobsRisk > 0);
-      const maxSt = Math.max(1, ...eligible.map(s => s.siblings.length));
-      const maxJb = Math.max(1, ...eligible.map(s => s.jobsRisk));
-      const maxDm = Math.max(0.01, ...eligible.map(s => demoScore(s.demo)));
-      const keys = ["wStores", "wJobs", "wDemo", "wRev"];
-      const wSum = Math.max(1, keys.reduce((a, k) => a + (wObj[k].e ? wObj[k].v : 0), 0));
-
-      const scored = store.suppliers.map(s => {
-        if (s.isChain) return { ...s, priority: 0, payout: 0, cap: 0 };
-        const mult = s.tier === "MUST_HAVE" ? wObj.mustMult : s.tier === "CORE_CORRIDOR" ? 1.0 : 0.45;
-        const base =
-          ((wObj.wStores.e ? wObj.wStores.v : 0) / wSum) * (s.siblings.length / maxSt) +
-          ((wObj.wJobs.e ? wObj.wJobs.v : 0) / wSum) * (s.jobsRisk / maxJb) +
-          ((wObj.wDemo.e ? wObj.wDemo.v : 0) / wSum) * (demoScore(s.demo) / maxDm) +
-          ((wObj.wRev.e ? wObj.wRev.v : 0) / wSum) * s.revLossPct;
-        return { ...s, priority: +(mult * base * 100).toFixed(1), cap: s.revLost90d, payout: 0 };
       });
-
-      let rem = budgetUsd;
-      let pool = scored.filter(s => s.priority > 0 && s.cap > 0);
-      for (let i = 0; i < 6 && rem > 1 && pool.length; i++) {
-        const totP = pool.reduce((a, b) => a + b.priority, 0);
-        const next = [];
-        for (const s of pool) {
-          const share = (s.priority / totP) * rem;
-          const room = s.cap - s.payout;
-          if (share >= room) { s.payout += room; rem -= room; }
-          else { s.payout += share; rem -= share; next.push(s); }
-        }
-        if (next.length === pool.length) break;
-        pool = next;
+      const active = document.getElementById('card-' + id);
+      if (active) {
+        active.className = "cursor-pointer bg-white rounded-xl border-2 border-blue-600 p-3.5 shadow-xs hover:shadow transition relative";
       }
-      scored.sort((a, b) => b.payout - a.payout || b.priority - a.priority);
-      return { scored, allocated: budgetUsd - rem, remaining: rem };
+
+      const item = data[id];
+      if (item) {
+        document.getElementById('memo-name').innerText = item.name;
+        document.getElementById('memo-amount').innerText = item.amount;
+        document.getElementById('memo-reason').innerHTML = item.reason;
+      }
     }
 
-    function tierPill(tier) {
-      if (tier === "MUST_HAVE") return `<span class="pill pill-must">MUST-HAVE</span>`;
-      if (tier === "CORE_CORRIDOR") return `<span class="pill pill-core">CORE</span>`;
-      return `<span class="pill pill-nice">NICE-TO-HAVE</span>`;
+    function approveAward() {
+      const name = document.getElementById('memo-name').innerText;
+      const amt = document.getElementById('memo-amount').innerText;
+      const el = document.getElementById('memo-success');
+      el.innerText = `Approved! ${amt} grant allocated to ${name}.`;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 5000);
     }
 
-    function renderView1() {
-      document.getElementById("v1BudgetVal").textContent = fmt(state.budget);
-      document.getElementById("v1PoolLabel").textContent = fmt(state.budget);
-      document.getElementById("v1BudgetSlider").value = state.budget;
-
-      const list = state.liveStores || STORES;
-      const countEl = document.getElementById("v1StoreCount");
-      if (countEl) countEl.textContent = `${list.length} Stores`;
-      const fcEl = document.getElementById("v1ForecastNote");
-      if (fcEl) fcEl.textContent = `AI.FORECAST ~${state.forecast90d} closures (90d) · LocalEconomy GQL`;
-
-      const totJobs = list.reduce((a, st) => a + (st.totalJobsRisk ?? (st.suppliers || []).reduce((x, s) => x + s.jobsRisk, 0)), 0);
-      const totRev = list.reduce((a, st) => a + (st.totalRevLost90d ?? (st.suppliers || []).reduce((x, s) => x + s.revLost90d, 0)), 0);
-      document.getElementById("v1TotalJobs").textContent = totJobs + " Jobs";
-      document.getElementById("v1TotalRev").textContent = fmt(totRev);
-
-      document.getElementById("closingStoresBody").innerHTML = list.map(st => {
-        const jobs = st.totalJobsRisk ?? (st.suppliers || []).reduce((a, s) => a + s.jobsRisk, 0);
-        const rev = st.totalRevLost90d ?? (st.suppliers || []).reduce((a, s) => a + s.revLost90d, 0);
-        const supCnt = st.upstreamCount ?? (st.suppliers || []).length;
-        const hops = st.maxHops ?? Math.max(1, ...(st.suppliers || []).map(s => s.hop));
-        return `
-          <tr class="clickable" data-open-store="${st.id}">
-            <td>
-              <div class="store-name">${st.name}</div>
-              <div class="muted">${st.address} · NAICS ${st.naics4} (${st.category})</div>
-            </td>
-            <td>
-              <span class="pill pill-anchor">Closes in ${st.days}d</span>
-              <div class="muted" style="margin-top:4px;">${Math.round(st.prob * 100)}% risk</div>
-            </td>
-            <td>
-              <strong class="tabular" style="font-size:15px;color:var(--ripple-text);">${jobs} employees</strong>
-              <div class="muted">${supCnt} suppliers · ${hops} hops deep</div>
-              <div class="muted tabular">${fmt(rev)} 90d rev shock</div>
-            </td>
-            <td>
-              <div>${st.cityReason}</div>
-              <div class="muted" style="margin-top:4px;">Trigger: ${st.trigger}</div>
-            </td>
-            <td><button type="button" class="btn btn-primary btn-sm">Inspect →</button></td>
-          </tr>
-        `;
-      }).join("");
-
-      document.querySelectorAll("[data-open-store]").forEach(tr => {
-        tr.addEventListener("click", () => openStore(tr.dataset.openStore));
-      });
-    }
-
-    function backToView1() {
-      state.view = "view1";
-      document.getElementById("view2").classList.remove("active");
-      document.getElementById("view1").classList.add("active");
-      renderView1();
-    }
-
-    function renderWeights() {
-      document.getElementById("v2PoolLabel").textContent = fmt(state.budget);
-      document.getElementById("v2BudgetSlider").value = state.budget;
-
-      const keys = ["wStores", "wJobs", "wDemo", "wRev"];
-      const wSum = Math.max(1, keys.reduce((a, k) => a + (state.weights[k].e ? state.weights[k].v : 0), 0));
-
-      document.getElementById("weightControls").innerHTML = keys.map(k => {
-        const cfg = state.weights[k];
-        const pct = cfg.e ? Math.round((cfg.v / wSum) * 100) : 0;
-        return `
-          <div>
-            <div class="weight-row">
-              <label class="weight-label ${cfg.e ? "" : "disabled"}">
-                <input type="checkbox" data-wt="${k}" ${cfg.e ? "checked" : ""} />
-                <span>${WEIGHT_META[k].label}</span>
-              </label>
-              <div style="display:flex;align-items:center;gap:2px;">
-                <span class="tip-wrap">
-                  <button type="button" class="tip-trigger" aria-label="Explain ${WEIGHT_META[k].label}">?</button>
-                  <span class="tip-box" role="tooltip"><strong>${WEIGHT_META[k].label}</strong>${WEIGHT_META[k].tip}</span>
-                </span>
-                <strong class="tabular" style="font-size:12px;min-width:34px;text-align:right;">${cfg.e ? pct + "%" : "Off"}</strong>
-              </div>
-            </div>
-            <input type="range" class="slider" min="0" max="100" step="5" value="${cfg.v}" ${cfg.e ? "" : "disabled"} data-ws="${k}" aria-label="${WEIGHT_META[k].label}" />
+    // Chatbot response simulation
+    function appendMessage(text, isUser = false) {
+      const box = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.className = isUser ? "flex items-start justify-end" : "flex items-start space-x-2";
+      
+      if (isUser) {
+        div.innerHTML = `<div class="chat-bubble-user p-2.5 max-w-[85%] leading-relaxed">${text}</div>`;
+      } else {
+        div.innerHTML = `
+          <div class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] shrink-0 mt-0.5">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="chat-bubble-ai p-3 text-slate-700 max-w-[85%] leading-relaxed border border-slate-200">
+            ${text}
           </div>
         `;
-      }).join("") + `
-        <div style="padding-top:8px;border-top:1px solid var(--border-default);">
-          <div class="weight-row">
-            <span style="font-size:13px;font-weight:600;">Must-Have Boost</span>
-            <strong class="tabular" style="font-size:12px;color:var(--accent-primary-text);">${state.weights.mustMult.toFixed(2)}×</strong>
-          </div>
-          <input type="range" class="slider" min="100" max="250" step="5" value="${Math.round(state.weights.mustMult * 100)}" id="mustMultSlider" aria-label="Must-Have essentiality multiplier" />
-        </div>
-      `;
-
-      document.querySelectorAll("[data-wt]").forEach(el => el.addEventListener("change", () => { state.weights[el.dataset.wt].e = el.checked; renderView2(); }));
-      document.querySelectorAll("[data-ws]").forEach(el => el.addEventListener("input", () => { state.weights[el.dataset.ws].v = Number(el.value); renderView2(); }));
-      document.getElementById("mustMultSlider").addEventListener("input", (e) => { state.weights.mustMult = Number(e.target.value) / 100; renderView2(); });
-
-      const dirty = JSON.stringify(state.weights) !== JSON.stringify(state.evaluatedWeights);
-      const btn = document.getElementById("reevalBtn");
-      btn.disabled = !dirty;
-      btn.textContent = dirty ? "Update Grant Brief & Memo" : "Memo Matches Priorities";
-    }
-
-    function renderView2() {
-      const st = state.activeStore;
-      const { scored, allocated, remaining } = allocate(st, state.weights, state.budget);
-      const totJobs = st.suppliers.reduce((a, s) => a + s.jobsRisk, 0);
-      const totRev = st.suppliers.reduce((a, s) => a + s.revLost90d, 0);
-
-      // Multi-stop Google Maps walking route
-      const wp = st.suppliers.filter(s => !s.isChain).slice(0, 5).map(s => s.address);
-      const dest = wp.pop() || st.address;
-      document.getElementById("walkRouteLink").href =
-        "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(st.address) +
-        "&destination=" + encodeURIComponent(dest) +
-        (wp.length ? "&waypoints=" + encodeURIComponent(wp.join("|")) : "") +
-        "&travelmode=walking";
-
-      // Hero Banner
-      const hero = document.getElementById("v2Hero");
-      hero.classList.toggle("closure-active", state.closureMode);
-      hero.innerHTML = `
-        <div style="max-width:740px;">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px;">
-            <span class="pill pill-anchor">${state.closureMode ? "● CLOSING IN " + st.days + " DAYS (" + Math.round(st.prob*100) + "% RISK)" : "Baseline Active Store"}</span>
-            <a class="map-link" href="${mapsUrl(st.name, st.address)}" target="_blank" rel="noopener noreferrer">${st.address} ↗</a>
-            <a class="map-link" href="${streetUrl(st.coords)}" target="_blank" rel="noopener noreferrer">Street View ↗</a>
-          </div>
-          <h2 style="font-size:22px;margin:0;line-height:1.25;">${st.name}</h2>
-          <p style="margin:6px 0 0;color:var(--text-secondary);font-size:14px;">${st.cityReason}</p>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
-          <div class="segmented" role="group" aria-label="Closure simulation toggle">
-            <button id="btnBase" type="button" class="seg-btn ${state.closureMode ? "" : "active"}">Baseline</button>
-            <button id="btnClos" type="button" class="seg-btn ${state.closureMode ? "active-danger" : ""}">Simulate Closure</button>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <div class="info-box" style="padding:8px 12px;"><div class="kpi-label">Jobs at Risk</div><strong class="tabular" style="font-size:18px;color:var(--ripple-text);">${totJobs}</strong></div>
-            <div class="info-box" style="padding:8px 12px;"><div class="kpi-label">90d Rev Lost</div><strong class="tabular" style="font-size:18px;color:var(--anchor-text);">${fmt(totRev)}</strong></div>
-            <div class="info-box" style="padding:8px 12px;"><div class="kpi-label">Pool Assigned</div><strong class="tabular" style="font-size:18px;color:var(--accent-primary-text);">${fmt(allocated)}</strong></div>
-          </div>
-        </div>
-      `;
-      document.getElementById("btnBase").addEventListener("click", () => { state.closureMode = false; renderView2(); });
-      document.getElementById("btnClos").addEventListener("click", () => { state.closureMode = true; renderView2(); });
-
-      renderWeights();
-      renderDeepSvg(st, scored);
-      renderCorridorMap(st, scored);
-      renderPayoutTable(scored, allocated, remaining);
-      renderRightPanel(st, scored, allocated, remaining);
-      renderMcpTrace(st);
-      renderAdvisor();
-
-      Object.entries(state.widgets).forEach(([id, vis]) => {
-        const el = document.getElementById("widget-" + id);
-        if (el) el.style.display = vis ? "" : "none";
-      });
-    }
-
-    function renderDeepSvg(st, scored) {
-      const svg = document.getElementById("deepSvg");
-      const byHop = { 1: [], 2: [], 3: [] };
-      scored.forEach(s => byHop[Math.min(3, s.hop)].push(s));
-
-      const pos = {};
-      pos[st.id] = { x: 16, y: 170, w: 174, h: 90 };
-      const colX = { 1: 248, 2: 486, 3: 710 };
-      [1, 2, 3].forEach(h => {
-        const list = byHop[h];
-        const gap = Math.min(102, 375 / Math.max(1, list.length));
-        const sy = Math.max(30, (415 - list.length * gap) / 2);
-        list.forEach((s, i) => { pos[s.id] = { x: colX[h], y: sy + i * gap, w: 186, h: 82 }; });
-      });
-
-      let html = `
-        <defs>
-          <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--cascade-stroke)"/>
-          </marker>
-          <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--dotted-stroke)"/>
-          </marker>
-        </defs>`;
-
-      [[16,"CLOSING MAIN STORE"],[248,"TIER-1 SUPPLIERS"],[486,"TIER-2 SUPPLIERS"],[710,"ROOT & DOTTED SIBLINGS"]].forEach(([x, lbl]) => {
-        html += `<text x="${x}" y="18" fill="var(--text-muted)" font-size="10" font-weight="700" letter-spacing="0.05em">${lbl}</text>`;
-      });
-
-      // Solid Cascade Arrows
-      scored.forEach(s => {
-        const p = pos[s.parentId], c = pos[s.id];
-        if (!p || !c) return;
-        const x1 = p.x + p.w, y1 = p.y + p.h / 2, x2 = c.x, y2 = c.y + c.h / 2, mx = (x1 + x2) / 2;
-        html += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${s.isChain ? "var(--border-strong)" : "var(--cascade-stroke)"}" stroke-width="${s.isChain ? 1.5 : 2.5}" marker-end="url(#arrRed)"/>`;
-        html += `<rect x="${mx - 33}" y="${(y1 + y2)/2 - 10}" width="66" height="18" rx="5" fill="var(--bg-surface)" stroke="var(--cascade-stroke)" stroke-width="1"/>`;
-        html += `<text x="${mx}" y="${(y1 + y2)/2 + 2}" text-anchor="middle" fill="var(--anchor-text)" font-size="9.5" font-weight="700">-${fmt(s.revLost90d)}</text>`;
-      });
-
-      // Dotted Sibling Lines for Selected Supplier
-      const active = scored.find(s => s.id === state.selectedSupId) || scored[0];
-      if (active && pos[active.id]) {
-        const src = pos[active.id];
-        active.siblings.slice(0, 3).forEach((sib, i) => {
-          const sx = 716, sy = 236 + i * 58;
-          const x1 = src.x + src.w, y1 = src.y + src.h - 14, mx = (x1 + sx) / 2;
-          html += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${sy + 20}, ${sx} ${sy + 20}" fill="none" stroke="var(--dotted-stroke)" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrBlue)"/>`;
-          html += `<rect x="${sx}" y="${sy}" width="186" height="42" rx="8" fill="var(--dotted-bg)" stroke="var(--dotted-stroke)" stroke-width="1.3" stroke-dasharray="4,3"/>`;
-          html += `<text x="${sx + 10}" y="${sy + 18}" fill="var(--dotted-text)" font-size="10.5" font-weight="700">${sib}</text>`;
-          html += `<text x="${sx + 10}" y="${sy + 32}" fill="var(--text-muted)" font-size="9">Dotted Shared Buyer (Active)</text>`;
-        });
       }
-
-      // Main Closing Store Box
-      const mp = pos[st.id];
-      html += `<g>
-        <rect x="${mp.x}" y="${mp.y}" width="${mp.w}" height="${mp.h}" rx="10" fill="var(--anchor-bg)" stroke="var(--anchor-border)" stroke-width="2.4"/>
-        <text x="${mp.x + 10}" y="${mp.y + 19}" fill="var(--anchor-text)" font-size="9.5" font-weight="700">CLOSES IN ${st.days} DAYS</text>
-        <text x="${mp.x + 10}" y="${mp.y + 38}" fill="var(--text-primary)" font-size="11.5" font-weight="700">${st.name.slice(0,22)}</text>
-        <text x="${mp.x + 10}" y="${mp.y + 56}" fill="var(--text-secondary)" font-size="10">NAICS ${st.naics4} · ${st.category.slice(0,18)}</text>
-        <text x="${mp.x + 10}" y="${mp.y + 74}" fill="var(--anchor-text)" font-size="10" font-weight="700">Anchor Shock Root</text>
-      </g>`;
-
-      // Supplier Nodes
-      scored.forEach(s => {
-        const c = pos[s.id];
-        if (!c) return;
-        const isSel = s.id === state.selectedSupId;
-        const stroke = s.isChain ? "var(--border-strong)" : isSel ? "var(--focus-ring)" : s.tier === "MUST_HAVE" ? "var(--accent-primary)" : "var(--ripple-border)";
-        html += `<g class="g-node" data-pick="${s.id}" tabindex="0" role="button" aria-label="Select ${s.name}">
-          <rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="10" fill="var(--bg-surface)" stroke="${stroke}" stroke-width="${isSel ? 2.8 : 1.6}"/>
-          <text x="${c.x + 10}" y="${c.y + 17}" fill="${stroke}" font-size="9" font-weight="700">HOP ${s.hop} · ${s.tier.replace("_"," ")}</text>
-          <text x="${c.x + 10}" y="${c.y + 34}" fill="var(--text-primary)" font-size="11" font-weight="700">${s.name.slice(0,24)}</text>
-          <text x="${c.x + 10}" y="${c.y + 50}" fill="var(--anchor-text)" font-size="9.5">-${fmt(s.revLost90d)} · ${s.jobsRisk} jobs at risk</text>
-          <text x="${c.x + 10}" y="${c.y + 68}" fill="var(--accent-primary-text)" font-size="10.5" font-weight="700">${s.isChain ? "EXCLUDED (Chain)" : "Grant: " + fmt(s.payout)} · ${s.siblings.length} dotted</text>
-        </g>`;
-      });
-
-      svg.innerHTML = html;
-      svg.querySelectorAll("[data-pick]").forEach(el => {
-        el.addEventListener("click", () => { state.selectedSupId = el.dataset.pick; renderView2(); });
-      });
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
     }
 
-    function renderCorridorMap(st, scored) {
-      const svg = document.getElementById("mapSvg");
-      const pts = scored.map((s, idx) => ({
-        id: s.id, name: s.name.slice(0, 22),
-        x: 170 + ((idx * 125) % 440), y: 75 + (idx % 3) * 85,
-        fill: s.isChain ? "var(--border-strong)" : s.tier === "MUST_HAVE" ? "var(--accent-primary)" : "var(--ripple-border)",
-        pin: String.fromCharCode(66 + idx)
-      }));
-      svg.innerHTML = `
-        <circle cx="340" cy="165" r="135" fill="none" stroke="var(--border-strong)" stroke-dasharray="4 4" opacity="0.6"/>
-        <text x="346" y="40" font-size="11" fill="var(--text-muted)">400m Mission St Corridor</text>
-        <line x1="340" y1="12" x2="340" y2="318" stroke="var(--border-strong)" stroke-width="8" opacity="0.28"/>
-        <text x="350" y="24" font-size="12" font-weight="700" fill="var(--text-secondary)">Mission St</text>
-        <line x1="25" y1="225" x2="695" y2="225" stroke="var(--border-strong)" stroke-width="6" opacity="0.28"/>
-        <text x="34" y="216" font-size="12" font-weight="700" fill="var(--text-secondary)">24th St (BART)</text>
-        ${pts.map(p => `<line x1="340" y1="165" x2="${p.x}" y2="${p.y}" stroke="var(--cascade-stroke)" stroke-width="2" stroke-dasharray="4 3" opacity="0.65"/>`).join("")}
-        <circle cx="340" cy="165" r="14" fill="var(--anchor-border)" stroke="var(--bg-surface)" stroke-width="2.5"/>
-        <text x="340" y="169" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">A</text>
-        <text x="358" y="169" font-size="12" font-weight="700" fill="var(--text-primary)">${st.name.slice(0,24)}</text>
-        ${pts.map(p => {
-          const act = state.selectedSupId === p.id;
-          return `<g data-pick="${p.id}" style="cursor:pointer;">
-            ${act ? `<circle cx="${p.x}" cy="${p.y}" r="19" fill="${p.fill}" opacity="0.22"/>` : ""}
-            <circle cx="${p.x}" cy="${p.y}" r="${act ? 13 : 11}" fill="${p.fill}" stroke="var(--bg-surface)" stroke-width="2"/>
-            <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${p.pin}</text>
-            <text x="${p.x + 15}" y="${p.y + 4}" font-size="11.5" font-weight="${act ? 700 : 500}" fill="var(--text-primary)">${p.name}</text>
-          </g>`;
-        }).join("")}
-      `;
-      svg.querySelectorAll("[data-pick]").forEach(el => {
-        el.addEventListener("click", () => { state.selectedSupId = el.dataset.pick; renderView2(); });
-      });
-    }
-
-    function renderPayoutTable(scored, allocated, remaining) {
-      document.getElementById("allocatedSummary").textContent = `Allocated ${fmt(allocated)} of ${fmt(state.budget)} (${fmt(remaining)} reserve)`;
-      document.getElementById("payoutTableBody").innerHTML = scored.map(s => `
-        <tr class="clickable ${s.id === state.selectedSupId ? "selected-row" : ""}" data-pick="${s.id}">
-          <td><strong>${s.name}</strong><div class="muted">${s.sba}</div></td>
-          <td>Hop ${s.hop}<div style="margin-top:4px;">${tierPill(s.tier)}</div></td>
-          <td class="tabular" style="color:var(--anchor-text);font-weight:700;">${fmt(s.revLost90d)}<div class="muted">${Math.round(s.revLossPct*100)}% of 90d</div></td>
-          <td class="tabular" style="color:var(--ripple-text);font-weight:700;">${s.jobsRisk} jobs<div class="muted">of ${s.estEmp} staff</div></td>
-          <td class="tabular" style="color:var(--dotted-text);font-weight:700;">${s.siblings.length} stores<div class="muted">${s.siblings.slice(0,2).join(", ")}</div></td>
-          <td class="muted">Pov ${Math.round(s.demo.pov*100)}% · Fam ${Math.round(s.demo.lowInc*100)}% · 65+ ${Math.round(s.demo.sen65*100)}%</td>
-          <td class="tabular"><strong style="color:var(--accent-primary-text);font-size:15px;">${s.isChain ? "$0 (Excluded)" : fmt(s.payout)}</strong><div class="muted">Score ${s.priority}</div></td>
-        </tr>
-      `).join("");
-      document.querySelectorAll("#payoutTableBody [data-pick]").forEach(tr => {
-        tr.addEventListener("click", () => { state.selectedSupId = tr.dataset.pick; renderView2(); });
-      });
-    }
-
-    function renderRightPanel(st, scored, allocated, remaining) {
-      const s = scored.find(x => x.id === state.selectedSupId) || scored[0];
-      document.getElementById("inspectorPane").innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          ${tierPill(s.tier)}
-          <span class="pill">${s.sba}</span>
-        </div>
-        <div>
-          <h3 style="margin:0;font-size:18px;">${s.name}</h3>
-          <div class="muted" style="margin-top:2px;">Hop ${s.hop} Upstream · NAICS ${s.naics4} · ${s.type}</div>
-          <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">${s.address}</div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-sm" href="${mapsUrl(s.name, s.address)}" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a>
-          <a class="btn btn-sm" href="${streetUrl(s.coords)}" target="_blank" rel="noopener noreferrer">Street View ↗</a>
-        </div>
-        <div class="info-box" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div><div class="kpi-label">Council Payout</div><strong class="tabular" style="font-size:19px;color:var(--accent-primary-text);">${s.isChain ? "$0 (Chain)" : fmt(s.payout)}</strong></div>
-          <div><div class="kpi-label">90d Rev Lost</div><strong class="tabular" style="font-size:19px;color:var(--anchor-text);">${fmt(s.revLost90d)}</strong></div>
-          <div><div class="kpi-label">Jobs at Risk</div><strong class="tabular" style="font-size:16px;color:var(--ripple-text);">${s.jobsRisk} / ${s.estEmp}</strong></div>
-          <div><div class="kpi-label">Dotted Stores</div><strong class="tabular" style="font-size:16px;color:var(--dotted-text);">${s.siblings.length} Active</strong></div>
-        </div>
-        <div class="info-box">
-          <strong style="display:block;margin-bottom:8px;">ACS Tract ${s.demo.tract} (Zero Race Inputs)</strong>
-          ${[
-            ["No-Vehicle Households", Math.round(s.demo.noCar*100), "var(--core-border)"],
-            ["Low-Income Families", Math.round(s.demo.lowInc*100), "var(--anchor-border)"],
-            ["Tract Poverty Rate", Math.round(s.demo.pov*100), "var(--ripple-border)"],
-            ["Seniors (Age 65+)", Math.round(s.demo.sen65*100), "var(--dotted-stroke)"]
-          ].map(([l, v, c]) => `<div class="bar-row"><div class="bar-head"><span>${l}</span><strong class="tabular">${v}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${v}%;background:${c};"></div></div></div>`).join("")}
-        </div>
-        <div>
-          <div class="kpi-label" style="margin-bottom:6px;">Dotted-Line Sibling Stores Protected (${s.siblings.length})</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            ${s.siblings.map(n => `<span class="pill pill-dotted">${n}</span>`).join("")}
-          </div>
-        </div>
-      `;
-
-      // Council Memo Pane
-      const top = scored[0], run = scored[1] || scored[0];
-      const memoMd = `### Friday City Council Stabilization Brief — ${st.name}\n\n` +
-        `**Closing Store Trigger:** ${st.name} (${st.address}) — projected closure in ${st.days} days (${st.trigger}).\n\n` +
-        `**Lead Award (#1):** ${top.name} — **${fmt(top.payout)}** (Hop ${top.hop}, ${top.tier}), protecting **${top.jobsRisk} jobs** and **${top.siblings.length} dotted sibling stores** (${top.siblings.join(", ")}).\n\n` +
-        `**Runner-Up (#2):** ${run.name} — **${fmt(run.payout)}** (${run.jobsRisk} jobs, ${run.siblings.length} dotted stores).\n\n` +
-        `**Why Lead Over Runner-Up & Excluded Chains:** Higher combined essentiality (${top.tier}), single-point-of-failure reach, and ACS tract need (${Math.round(top.demo.pov*100)}% poverty). Multi-location chains are excluded ($0) to defeat the centrality trap.\n\n` +
-        `**Pool Summary:** Allocated ${fmt(allocated)} of ${fmt(state.budget)} (${fmt(remaining)} reserve).\n\n` +
-        `**Assumptions & Provenance:** Grants increase 90-day supplier survival probability by covering modeled shortfalls. REAL: SF Registry, SBA 7(a), LEHD, ACS (zero race inputs). MODELED: BEA supply intensities & NAICS revenue proxies.`;
-
-      document.getElementById("memoPane").innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:15px;">Friday Council Grant Memo</strong>
-          <div style="display:flex;gap:6px;">
-            <button id="copyMemoBtn" type="button" class="btn btn-sm">Copy MD</button>
-            <button type="button" class="btn btn-sm" onclick="window.print()">Print</button>
-          </div>
-        </div>
-        <div class="info-box" style="background:var(--bg-canvas);line-height:1.6;max-height:460px;overflow-y:auto;">
-          ${memoMd.replace(/### (.*)/g, "<h4 style='margin:0 0 8px;color:var(--text-primary);'>$1</h4>").replace(/\*\*(.*?)\*\*/g, "<strong style='color:var(--text-primary);'>$1</strong>").replace(/\n/g, "<br/>")}
-        </div>
-      `;
-      document.getElementById("copyMemoBtn").addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(memoMd); document.getElementById("copyMemoBtn").textContent = "Copied ✓"; } catch {}
-      });
-    }
-
-    function renderMcpTrace(st) {
-      if (state.lastGqlQueries) {
-        document.getElementById("mcpTraceCode").textContent =
-`-- Executed via BigQuery Built-in MCP (https://bigquery.googleapis.com/mcp) · Cache: ${state.cacheMeta.view2}
--- 1) Multi-Hop Backward GQL Traversal (Cycle-Safe ANY SHORTEST on LocalEconomy)
-${state.lastGqlQueries.backward_cascade_gql}
-
--- 2) Forward Dotted Sibling-Store Query (Other Active Buyers of Each Supplier)
-${state.lastGqlQueries.dotted_siblings_gql}`;
-        return;
-      }
-      document.getElementById("mcpTraceCode").textContent =
-`-- Executed via Google Cloud BigQuery Built-in MCP (https://bigquery.googleapis.com/mcp)
--- 1) Multi-Hop Backward GQL Traversal (Track 3 Required Differentiator)
-GRAPH a4i_econ.LocalEconomy
-MATCH p = ANY SHORTEST (c:Business WHERE c.business_id = '${st.id}')<-[:Supplies]-{1,5}(s:Business)
-FILTER s.business_id != c.business_id
-RETURN TO_JSON(p) AS cascade_paths;
-
--- 2) Forward Dotted Sibling-Store Query
-GRAPH a4i_econ.LocalEconomy
-MATCH (s:Business WHERE s.business_id IN UNNEST(@supplier_ids))-[r:Supplies]->(sib:Business)
-FILTER sib.business_id != '${st.id}' AND sib.business_id != s.business_id
-RETURN s.business_id, sib.name, r.intensity;`;
-    }
-
-    function renderAdvisor() {
-      const st = state.activeStore;
-      document.getElementById("advisorCtx").textContent = `Context: ${st.name} · Pool ${fmt(state.budget)}`;
-      const box = document.getElementById("advisorMsgs");
-      if (!state.chat.length) {
-        const prompts = [
-          "Why does #1 receive the highest payout?",
-          "Why are corporate chains excluded?",
-          "Which dotted sibling stores are protected?",
-          "Are ACS demographics compliant (zero race inputs)?"
-        ];
-        box.innerHTML = `<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary);">Ask about the $150k split, dotted sibling stores, corporate chain exclusions, or BigQuery MCP provenance.</p>` +
-          prompts.map(p => `<button type="button" class="starter-btn" data-st="${p}">${p}</button>`).join("");
-        box.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => askBot(b.dataset.st)));
-      } else {
-        box.innerHTML = state.chat.map(m => `
-          <div class="msg ${m.role}">
-            <div>${m.text}</div>
-            ${m.cites ? `<div class="chip-row">${m.cites.map(c => `<button type="button" class="chip" data-pick="${c.id}">Inspect: ${c.name}</button>`).join("")}</div>` : ""}
-          </div>
-        `).join("");
-        box.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => { state.selectedSupId = b.dataset.pick; renderView2(); }));
-        box.scrollTop = box.scrollHeight;
-      }
-    }
-
-    async function askBot(q) {
-      state.chat.push({ role: "user", text: q });
-      renderAdvisor();
-      if (isHttpOrigin) {
-        try {
-          const res = await fetch("/api/agent/ask", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              store_id: state.activeStore.id,
-              question: q,
-              budget_usd: state.budget,
-              weights: state.weights
-            })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            state.chat.push({
-              role: "bot",
-              text: `[${data.mode || "ADK"}] ${data.answer || ""}`,
-              cites: data.cites || []
-            });
-            renderAdvisor();
-            return;
-          }
-        } catch (err) {}
-      }
-      const { scored } = allocate(state.activeStore, state.weights, state.budget);
-      const ql = q.toLowerCase();
-      let text = "", cites = [];
-      if (ql.includes("chain")) {
-        const ch = scored.filter(s => s.isChain);
-        text = ch.length ? `${ch.map(c => c.name).join(", ")} is flagged as a multi-location corporate chain and automatically set to $0 so stabilization dollars go to vulnerable independent suppliers.` : "No multi-location chains appear in this store's upstream cascade.";
-      } else if (ql.includes("race") || ql.includes("acs") || ql.includes("demo")) {
-        text = "Yes — all demographic scoring strictly uses ACS tract poverty, assistance/low-income families, and no-vehicle households. Zero race or ethnicity columns exist in the schema.";
-      } else if (ql.includes("dotted") || ql.includes("sibling")) {
-        const top = scored[0];
-        text = `${top.name} protects ${top.siblings.length} other active Mission St storefronts via dotted-line supply links: ${top.siblings.join(", ")}.`;
-        cites = [{ id: top.id, name: top.name }];
-      } else {
-        const top = scored[0], run = scored[1] || scored[0];
-        text = `Under your ${fmt(state.budget)} pool, ${top.name} leads with ${fmt(top.payout)} (capped at ${fmt(top.revLost90d)} 90d loss) ahead of ${run.name} (${fmt(run.payout)}), driven by ${top.tier} essentiality, ${top.jobsRisk} jobs at risk, and ${top.siblings.length} dotted sibling stores.`;
-        cites = [{ id: top.id, name: top.name }, { id: run.id, name: run.name }];
-      }
-      state.chat.push({ role: "bot", text, cites });
-      renderAdvisor();
-    }
-
-    function renderWidgetMenu() {
-      document.getElementById("widgetToggleList").innerHTML = Object.entries(WIDGET_NAMES).map(([id, lbl]) => `
-        <label class="popover-item"><input type="checkbox" data-wid="${id}" ${state.widgets[id] ? "checked" : ""}/><span>${lbl}</span></label>
-      `).join("");
-      document.querySelectorAll("[data-wid]").forEach(el => {
-        el.addEventListener("change", () => {
-          state.widgets[el.dataset.wid] = el.checked;
-          localStorage.setItem("ss_widgets", JSON.stringify(state.widgets));
-          if (state.view === "view2") renderView2();
-        });
-      });
-    }
-
-    // Event Wiring
-    document.getElementById("brandHomeBtn").addEventListener("click", backToView1);
-    document.getElementById("backToStoresBtn").addEventListener("click", backToView1);
-
-    document.getElementById("v1BudgetSlider").addEventListener("input", (e) => { state.budget = Number(e.target.value); renderView1(); });
-    document.getElementById("v2BudgetSlider").addEventListener("input", (e) => { state.budget = Number(e.target.value); renderView2(); });
-
-    document.getElementById("tabGraph").addEventListener("click", () => {
-      document.getElementById("deepGraphWrap").style.display = "block";
-      document.getElementById("corridorMapWrap").style.display = "none";
-      document.getElementById("tabGraph").classList.add("active");
-      document.getElementById("tabMap").classList.remove("active");
-    });
-    document.getElementById("tabMap").addEventListener("click", () => {
-      document.getElementById("deepGraphWrap").style.display = "none";
-      document.getElementById("corridorMapWrap").style.display = "block";
-      document.getElementById("tabMap").classList.add("active");
-      document.getElementById("tabGraph").classList.remove("active");
-    });
-
-    const setRightTab = (tab) => {
-      document.getElementById("rTabInspector").classList.toggle("active", tab === "inspector");
-      document.getElementById("rTabMemo").classList.toggle("active", tab === "memo");
-      document.getElementById("inspectorPane").style.display = tab === "inspector" ? "flex" : "none";
-      document.getElementById("memoPane").style.display = tab === "memo" ? "flex" : "none";
-    };
-    document.getElementById("rTabInspector").addEventListener("click", () => setRightTab("inspector"));
-    document.getElementById("rTabMemo").addEventListener("click", () => setRightTab("memo"));
-    document.getElementById("jumpToMemoBtn").addEventListener("click", () => setRightTab("memo"));
-
-    document.getElementById("collapseRailBtn").addEventListener("click", () => document.getElementById("workspace").classList.add("rail-collapsed"));
-    document.getElementById("expandRailBtn").addEventListener("click", () => document.getElementById("workspace").classList.remove("rail-collapsed"));
-
-    document.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("click", () => {
-      state.weights = JSON.parse(JSON.stringify(PRESETS[btn.dataset.preset]));
-      announce("Applied " + btn.textContent + " preset.");
-      renderView2();
-    }));
-    document.getElementById("resetWeightsBtn").addEventListener("click", () => {
-      state.weights = JSON.parse(JSON.stringify(PRESETS.balanced));
-      renderView2();
-    });
-
-    document.getElementById("reevalBtn").addEventListener("click", async () => {
-      const prevTop = allocate(state.activeStore, state.evaluatedWeights, state.budget).scored[0].id;
-      const stEl = document.getElementById("evalStatus");
-      stEl.style.display = "block";
-      stEl.textContent = "Querying a4i_econ.graph_json & LocalEconomy GQL...";
-      await new Promise(r => setTimeout(r, 280));
-      stEl.textContent = "Re-running 4-factor Social Security split...";
-      await new Promise(r => setTimeout(r, 300));
-      stEl.textContent = "Refreshing Friday Council Grant Memo...";
-      await new Promise(r => setTimeout(r, 220));
-      state.evaluatedWeights = JSON.parse(JSON.stringify(state.weights));
-      stEl.style.display = "none";
-
-      const nextTop = allocate(state.activeStore, state.evaluatedWeights, state.budget).scored[0];
-      if (nextTop.id !== prevTop) {
-        const msg = `Priority shift: ${nextTop.name} moved to #1 lead payout (${fmt(nextTop.payout)}) under your updated weights.`;
-        document.getElementById("shiftBannerText").textContent = "✦ " + msg;
-        document.getElementById("shiftBanner").classList.add("visible");
-        announce(msg);
-      } else {
-        document.getElementById("shiftBanner").classList.remove("visible");
-      }
-      renderView2();
-    });
-    document.getElementById("dismissShift").addEventListener("click", () => document.getElementById("shiftBanner").classList.remove("visible"));
-
-    document.getElementById("toggleMcpBtn").addEventListener("click", () => {
-      const el = document.getElementById("mcpTraceCode");
-      el.style.display = el.style.display === "none" ? "block" : "none";
-    });
-
-    document.getElementById("widgetBtn").addEventListener("click", () => document.getElementById("widgetPopover").classList.toggle("open"));
-    document.getElementById("closeWidgetPopover").addEventListener("click", () => document.getElementById("widgetPopover").classList.remove("open"));
-
-    const setDark = (dark) => {
-      document.documentElement.classList.toggle("dark", dark);
-      document.getElementById("themeIcon").textContent = dark ? "☀️" : "🌙";
-      localStorage.setItem("ss_theme", dark ? "dark" : "light");
-    };
-    setDark(localStorage.getItem("ss_theme") === "dark");
-    document.getElementById("themeToggle").addEventListener("click", () => setDark(!document.documentElement.classList.contains("dark")));
-
-    const hyp = document.getElementById("hyperToggle");
-    hyp.checked = localStorage.getItem("ss_hyper") === "true";
-    document.documentElement.classList.toggle("font-hyperlegible", hyp.checked);
-    hyp.addEventListener("change", () => {
-      document.documentElement.classList.toggle("font-hyperlegible", hyp.checked);
-      localStorage.setItem("ss_hyper", String(hyp.checked));
-    });
-
-    document.getElementById("settingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.add("open"));
-    document.getElementById("closeSettings").addEventListener("click", () => document.getElementById("settingsModal").classList.remove("open"));
-
-    const toggleAdv = (force) => {
-      const dr = document.getElementById("advisorDrawer");
-      const open = typeof force === "boolean" ? force : !dr.classList.contains("open");
-      dr.classList.toggle("open", open);
-      document.getElementById("advisorFab").style.display = open ? "none" : "inline-flex";
-    };
-    document.getElementById("advisorFab").addEventListener("click", () => toggleAdv(true));
-    document.getElementById("closeAdvisor").addEventListener("click", () => toggleAdv(false));
-    document.getElementById("advisorForm").addEventListener("submit", (e) => {
+    function handleSend(e) {
       e.preventDefault();
-      const inp = document.getElementById("advisorInput");
-      if (!inp.value.trim()) return;
-      askBot(inp.value.trim());
-      inp.value = "";
-    });
+      const input = document.getElementById('chat-input');
+      const q = input.value.trim();
+      if (!q) return;
+      
+      appendMessage(q, true);
+      input.value = "";
+      
+      setTimeout(() => {
+        generateAnswer(q);
+      }, 500);
+    }
 
-    window.addEventListener("keydown", (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); toggleAdv(); }
-      if (e.key === "Escape") {
-        toggleAdv(false);
-        document.getElementById("settingsModal").classList.remove("open");
-        document.getElementById("widgetPopover").classList.remove("open");
+    function askPrompt(text) {
+      appendMessage(text, true);
+      setTimeout(() => {
+        generateAnswer(text);
+      }, 400);
+    }
+
+    function generateAnswer(query) {
+      const q = query.toLowerCase();
+      if (q.includes("why la palma") || q.includes("panaderia") || q.includes("runner-up")) {
+        appendMessage("<strong>Comparison:</strong> Panaderia Sol loses 24% foot traffic, but they sell retail to walk-ins with immediate cashflow. In contrast, <strong>La Palma</strong> sells wholesale (18.5% volume) to Mission Market. Finding new grocery wholesale contracts takes 60–90 days. If La Palma fails, it also damages Hop-2 supplier <em>Mission Fresh Packaging</em>.");
+      } else if (q.includes("protect") || q.includes("20,000")) {
+        appendMessage("The $20,000 grant provides 60 days of payroll and rent bridge funding. It protects <strong>La Palma's fresh tortilla production</strong> and transitively preserves <strong>$11,500 of business</strong> for <em>Mission Fresh Packaging</em> downstream.");
+      } else if (q.includes("connected") || q.includes("supplier") || q.includes("else")) {
+        appendMessage("Through our multi-hop search, we found: <strong>La Palma</strong> (Hop 1 supplier), <strong>Mission Fresh Packaging</strong> (Hop 2 packaging maker), plus two neighboring retail shops: <strong>Panaderia Sol</strong> (-24% footfall) and <strong>24th St Apothecary</strong> (-16% footfall).");
+      } else {
+        appendMessage("Based on our BigQuery graph traversal, businesses that hold up downstream suppliers represent the highest risk to the corridor. That's why <strong>La Palma Specialty Tortilleria</strong> is prioritized over standalone storefronts.");
       }
-    });
-
-    document.getElementById("forceRefreshStoresBtn").addEventListener("click", () => loadLiveClosingStores(true));
-    document.getElementById("forceRefreshDetailBtn").addEventListener("click", () => openStore(state.activeStore.id, true));
-
-    renderWidgetMenu();
-    loadLiveClosingStores(false);
+    }
   </script>
+
 </body>
 </html>
