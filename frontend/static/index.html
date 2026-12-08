@@ -469,8 +469,8 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Main Stores Closing (Next 90d)</div>
-          <div class="kpi-val tabular" style="color:var(--anchor-text);">4 Stores</div>
-          <div class="kpi-note">Proactive anchor closure &amp; lease shock watchlist</div>
+          <div id="v1StoreCount" class="kpi-val tabular" style="color:var(--anchor-text);">12 Stores</div>
+          <div id="v1ForecastNote" class="kpi-note">AI.FORECAST ~12.3 closures · LocalEconomy GQL</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Upstream Employees at Risk</div>
@@ -513,7 +513,11 @@
             <h2 class="card-title">Main Stores Projected to Close in the Next 90 Days</h2>
             <p class="card-sub">Select any closing store to open its deep supply-chain cascade (till root), dotted sibling store network, and Council payout split.</p>
           </div>
-          <span class="pill">Click any row → Deep Impact Page</span>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span id="v1CachePill" class="pill pill-core">Loading LocalEconomy GQL…</span>
+            <button id="forceRefreshStoresBtn" type="button" class="btn btn-sm">↻ Force Live GQL</button>
+            <span class="pill">Click any row → Deep Impact Page</span>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
@@ -537,6 +541,8 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <button id="backToStoresBtn" type="button" class="btn">← Back to 90-Day Closing Stores</button>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <span id="v2CachePill" class="pill pill-core">L2 Cache</span>
+          <button id="forceRefreshDetailBtn" type="button" class="btn btn-sm">↻ Force Live GQL</button>
           <a id="walkRouteLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Walk Supply Chain in Google Maps ↗</a>
           <button id="jumpToMemoBtn" type="button" class="btn btn-primary btn-sm">Friday Council Grant Memo</button>
         </div>
@@ -939,13 +945,76 @@
       view: "view1",
       budget: 150000,
       closureMode: true,
+      liveStores: STORES,
       activeStore: STORES[0],
       selectedSupId: STORES[0].suppliers[0].id,
       weights: JSON.parse(JSON.stringify(PRESETS.balanced)),
       evaluatedWeights: JSON.parse(JSON.stringify(PRESETS.balanced)),
       widgets: JSON.parse(localStorage.getItem("ss_widgets") || "null") || { deepGraph: true, payoutTable: true, mcpTrace: true },
-      chat: []
+      chat: [],
+      lastGqlQueries: null,
+      cacheMeta: { view1: "MOCK_INIT", view2: "MOCK_INIT" },
+      forecast90d: 12.3
     };
+
+    const isHttpOrigin = window.location.protocol.startsWith("http");
+
+    async function loadLiveClosingStores(forceRefresh = false) {
+      if (!isHttpOrigin) { renderView1(); return; }
+      const pill = document.getElementById("v1CachePill");
+      if (pill) pill.textContent = forceRefresh ? "Running Live LocalEconomy GQL…" : "Querying L2 Cache / LocalEconomy…";
+      try {
+        const res = await fetch(`/api/stores?budget_usd=${state.budget}&limit=12&force_refresh=${forceRefresh}`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (Array.isArray(data.stores) && data.stores.length) {
+          state.liveStores = data.stores;
+          state.forecast90d = data.forecast_90d_closures || 12.3;
+          state.cacheMeta.view1 = `${data.cache_status || "LIVE"} · ${data.latency_ms ?? "?"}ms`;
+          if (pill) pill.textContent = state.cacheMeta.view1;
+        }
+      } catch (err) {
+        state.cacheMeta.view1 = "OFFLINE FALLBACK";
+        if (pill) pill.textContent = "Offline Fallback (Mock)";
+      }
+      renderView1();
+    }
+
+    async function openStore(id, forceRefresh = false) {
+      state.view = "view2";
+      document.getElementById("view1").classList.remove("active");
+      document.getElementById("view2").classList.add("active");
+      const v2Pill = document.getElementById("v2CachePill");
+      if (v2Pill) v2Pill.textContent = forceRefresh ? "Running Live 5-Hop GQL…" : "Loading Deep Cascade…";
+
+      if (isHttpOrigin) {
+        try {
+          const res = await fetch(`/api/stores/${encodeURIComponent(id)}?max_hops=5&budget_usd=${state.budget}&force_refresh=${forceRefresh}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.store && Array.isArray(data.store.suppliers) && data.store.suppliers.length) {
+              state.activeStore = data.store;
+              state.selectedSupId = data.store.suppliers[0].id;
+              state.lastGqlQueries = data.gql_queries || null;
+              state.cacheMeta.view2 = `${data.cache_status || "LIVE"} · ${data.latency_ms ?? "?"}ms`;
+              if (v2Pill) v2Pill.textContent = state.cacheMeta.view2;
+              renderView2();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              return;
+            }
+          }
+        } catch (err) {
+          if (v2Pill) v2Pill.textContent = "Fallback Mode";
+        }
+      }
+
+      const fallback = state.liveStores.find(s => s.id === id) || STORES.find(s => s.id === id) || STORES[0];
+      state.activeStore = fallback.suppliers ? fallback : STORES[0];
+      state.selectedSupId = state.activeStore.suppliers[0].id;
+      state.lastGqlQueries = null;
+      renderView2();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     const demoScore = (d) => (d.pov + d.lowInc + d.sen65 + d.noCar) / 4;
     const announce = (m) => { document.getElementById("ariaLive").textContent = m; };
@@ -998,15 +1067,22 @@
       document.getElementById("v1PoolLabel").textContent = fmt(state.budget);
       document.getElementById("v1BudgetSlider").value = state.budget;
 
-      const totJobs = STORES.reduce((a, st) => a + st.suppliers.reduce((x, s) => x + s.jobsRisk, 0), 0);
-      const totRev = STORES.reduce((a, st) => a + st.suppliers.reduce((x, s) => x + s.revLost90d, 0), 0);
+      const list = state.liveStores || STORES;
+      const countEl = document.getElementById("v1StoreCount");
+      if (countEl) countEl.textContent = `${list.length} Stores`;
+      const fcEl = document.getElementById("v1ForecastNote");
+      if (fcEl) fcEl.textContent = `AI.FORECAST ~${state.forecast90d} closures (90d) · LocalEconomy GQL`;
+
+      const totJobs = list.reduce((a, st) => a + (st.totalJobsRisk ?? (st.suppliers || []).reduce((x, s) => x + s.jobsRisk, 0)), 0);
+      const totRev = list.reduce((a, st) => a + (st.totalRevLost90d ?? (st.suppliers || []).reduce((x, s) => x + s.revLost90d, 0)), 0);
       document.getElementById("v1TotalJobs").textContent = totJobs + " Jobs";
       document.getElementById("v1TotalRev").textContent = fmt(totRev);
 
-      document.getElementById("closingStoresBody").innerHTML = STORES.map(st => {
-        const jobs = st.suppliers.reduce((a, s) => a + s.jobsRisk, 0);
-        const rev = st.suppliers.reduce((a, s) => a + s.revLost90d, 0);
-        const hops = Math.max(...st.suppliers.map(s => s.hop));
+      document.getElementById("closingStoresBody").innerHTML = list.map(st => {
+        const jobs = st.totalJobsRisk ?? (st.suppliers || []).reduce((a, s) => a + s.jobsRisk, 0);
+        const rev = st.totalRevLost90d ?? (st.suppliers || []).reduce((a, s) => a + s.revLost90d, 0);
+        const supCnt = st.upstreamCount ?? (st.suppliers || []).length;
+        const hops = st.maxHops ?? Math.max(1, ...(st.suppliers || []).map(s => s.hop));
         return `
           <tr class="clickable" data-open-store="${st.id}">
             <td>
@@ -1019,7 +1095,7 @@
             </td>
             <td>
               <strong class="tabular" style="font-size:15px;color:var(--ripple-text);">${jobs} employees</strong>
-              <div class="muted">${st.suppliers.length} suppliers · ${hops} hops deep</div>
+              <div class="muted">${supCnt} suppliers · ${hops} hops deep</div>
               <div class="muted tabular">${fmt(rev)} 90d rev shock</div>
             </td>
             <td>
@@ -1034,16 +1110,6 @@
       document.querySelectorAll("[data-open-store]").forEach(tr => {
         tr.addEventListener("click", () => openStore(tr.dataset.openStore));
       });
-    }
-
-    function openStore(id) {
-      state.activeStore = STORES.find(s => s.id === id) || STORES[0];
-      state.selectedSupId = state.activeStore.suppliers[0].id;
-      state.view = "view2";
-      document.getElementById("view1").classList.remove("active");
-      document.getElementById("view2").classList.add("active");
-      renderView2();
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function backToView1() {
@@ -1361,21 +1427,29 @@
     }
 
     function renderMcpTrace(st) {
+      if (state.lastGqlQueries) {
+        document.getElementById("mcpTraceCode").textContent =
+`-- Executed via BigQuery Built-in MCP (https://bigquery.googleapis.com/mcp) · Cache: ${state.cacheMeta.view2}
+-- 1) Multi-Hop Backward GQL Traversal (Cycle-Safe ANY SHORTEST on LocalEconomy)
+${state.lastGqlQueries.backward_cascade_gql}
+
+-- 2) Forward Dotted Sibling-Store Query (Other Active Buyers of Each Supplier)
+${state.lastGqlQueries.dotted_siblings_gql}`;
+        return;
+      }
       document.getElementById("mcpTraceCode").textContent =
 `-- Executed via Google Cloud BigQuery Built-in MCP (https://bigquery.googleapis.com/mcp)
--- 1) Enriched Flattened Signals
-SELECT * FROM \`a4i_econ.graph_json\`
-WHERE business_id = '${st.id}';
-
--- 2) Multi-Hop Backward GQL Traversal (Track 3 Required Differentiator)
+-- 1) Multi-Hop Backward GQL Traversal (Track 3 Required Differentiator)
 GRAPH a4i_econ.LocalEconomy
 MATCH p = ANY SHORTEST (c:Business WHERE c.business_id = '${st.id}')<-[:Supplies]-{1,5}(s:Business)
+FILTER s.business_id != c.business_id
 RETURN TO_JSON(p) AS cascade_paths;
 
--- 3) Forward Dotted Sibling-Store Query
+-- 2) Forward Dotted Sibling-Store Query
 GRAPH a4i_econ.LocalEconomy
-MATCH (s:Business WHERE s.business_id IN UNNEST(@supplier_ids))-[r:Supplies]->(sib:Business WHERE sib.business_id != '${st.id}')
-RETURN s.business_id, sib.name, r.bea_intensity;`;
+MATCH (s:Business WHERE s.business_id IN UNNEST(@supplier_ids))-[r:Supplies]->(sib:Business)
+FILTER sib.business_id != '${st.id}' AND sib.business_id != s.business_id
+RETURN s.business_id, sib.name, r.intensity;`;
     }
 
     function renderAdvisor() {
@@ -1404,16 +1478,41 @@ RETURN s.business_id, sib.name, r.bea_intensity;`;
       }
     }
 
-    function askBot(q) {
+    async function askBot(q) {
       state.chat.push({ role: "user", text: q });
+      renderAdvisor();
+      if (isHttpOrigin) {
+        try {
+          const res = await fetch("/api/agent/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              store_id: state.activeStore.id,
+              question: q,
+              budget_usd: state.budget,
+              weights: state.weights
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            state.chat.push({
+              role: "bot",
+              text: `[${data.mode || "ADK"}] ${data.answer || ""}`,
+              cites: data.cites || []
+            });
+            renderAdvisor();
+            return;
+          }
+        } catch (err) {}
+      }
       const { scored } = allocate(state.activeStore, state.weights, state.budget);
       const ql = q.toLowerCase();
       let text = "", cites = [];
       if (ql.includes("chain")) {
         const ch = scored.filter(s => s.isChain);
-        text = ch.length ? `${ch.map(c => c.name).join(", ")} is flagged as a multi-location corporate chain (SF certificate count > 1) and automatically set to $0 so stabilization dollars go to vulnerable independent suppliers.` : "No multi-location chains appear in this store's upstream cascade.";
+        text = ch.length ? `${ch.map(c => c.name).join(", ")} is flagged as a multi-location corporate chain and automatically set to $0 so stabilization dollars go to vulnerable independent suppliers.` : "No multi-location chains appear in this store's upstream cascade.";
       } else if (ql.includes("race") || ql.includes("acs") || ql.includes("demo")) {
-        text = "Yes — all demographic scoring strictly uses ACS tract poverty, low-income family share, seniors (65+), under-18, and no-vehicle households. Zero race or ethnicity columns exist in the schema.";
+        text = "Yes — all demographic scoring strictly uses ACS tract poverty, assistance/low-income families, and no-vehicle households. Zero race or ethnicity columns exist in the schema.";
       } else if (ql.includes("dotted") || ql.includes("sibling")) {
         const top = scored[0];
         text = `${top.name} protects ${top.siblings.length} other active Mission St storefronts via dotted-line supply links: ${top.siblings.join(", ")}.`;
@@ -1561,8 +1660,11 @@ RETURN s.business_id, sib.name, r.bea_intensity;`;
       }
     });
 
+    document.getElementById("forceRefreshStoresBtn").addEventListener("click", () => loadLiveClosingStores(true));
+    document.getElementById("forceRefreshDetailBtn").addEventListener("click", () => openStore(state.activeStore.id, true));
+
     renderWidgetMenu();
-    renderView1();
+    loadLiveClosingStores(false);
   </script>
 </body>
 </html>
