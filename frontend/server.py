@@ -21,6 +21,8 @@ Serves:
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import os
 import sys
 import threading
@@ -28,8 +30,8 @@ from pathlib import Path
 from typing import Any
 
 import uvicorn
-from fastapi import FastAPI, Query, Response
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi import FastAPI, Query, Request, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -97,8 +99,85 @@ class AgentAskRequest(BaseModel):
     weights: dict[str, Any] | None = None
 
 
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+AUTH_SECRET = os.getenv("SESSION_SECRET", "mission-st-oe-wd-secure-secret-2026")
+DEMO_USERS: dict[str, str] = {
+    "officer@sf.gov": "mission2026",
+    "officer": "mission2026",
+    "admin": "mission2026",
+}
+
+
+def _create_session_token(username: str) -> str:
+    sig = hmac.new(AUTH_SECRET.encode(), username.encode(), hashlib.sha256).hexdigest()
+    return f"{username}:{sig}"
+
+
+def _verify_session_token(token: str | None) -> str | None:
+    if not token or ":" not in token:
+        return None
+    username, sig = token.split(":", 1)
+    expected = hmac.new(AUTH_SECRET.encode(), username.encode(), hashlib.sha256).hexdigest()
+    if hmac.compare_digest(sig, expected):
+        return username
+    return None
+
+
+@app.get("/login")
+def serve_login(request: Request) -> Response:
+    if _verify_session_token(request.cookies.get("session_id")):
+        return RedirectResponse(url="/", status_code=303)
+    return FileResponse(str(STATIC_DIR / "login.html"))
+
+
+@app.post("/api/login")
+def api_login(payload: LoginRequest, response: Response) -> JSONResponse:
+    user = payload.username.strip().lower()
+    pwd = payload.password.strip()
+    if user in DEMO_USERS and DEMO_USERS[user] == pwd:
+        token = _create_session_token(user)
+        res = JSONResponse(content={"status": "ok", "user": user, "redirect": "/"})
+        res.set_cookie(
+            key="session_id",
+            value=token,
+            max_age=86400,
+            httponly=True,
+            samesite="lax",
+            path="/",
+        )
+        return res
+    return JSONResponse(status_code=401, content={"detail": "Invalid officer email or password."})
+
+
+@app.get("/logout")
+def logout() -> RedirectResponse:
+    res = RedirectResponse(url="/login", status_code=303)
+    res.delete_cookie(key="session_id", path="/")
+    return res
+
+
+@app.post("/api/logout")
+def api_logout() -> JSONResponse:
+    res = JSONResponse(content={"status": "logged_out"})
+    res.delete_cookie(key="session_id", path="/")
+    return res
+
+
+@app.get("/api/me")
+def get_current_user(request: Request) -> dict[str, Any]:
+    user = _verify_session_token(request.cookies.get("session_id"))
+    return {"authenticated": bool(user), "user": user}
+
+
 @app.get("/")
-def serve_dashboard() -> FileResponse:
+def serve_dashboard(request: Request) -> Response:
+    user = _verify_session_token(request.cookies.get("session_id"))
+    if not user:
+        return RedirectResponse(url="/login", status_code=303)
     return FileResponse(str(STATIC_DIR / "index.html"))
 
 

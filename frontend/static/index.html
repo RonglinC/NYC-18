@@ -27,11 +27,23 @@
           <p class="text-xs text-slate-500">Mission Street Corridor &bull; Emergency Micro-Grant Allocation</p>
         </div>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
         <div class="bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 flex items-center gap-2">
           <span>Available Funds:</span>
           <span class="text-blue-700 font-extrabold text-sm">$20,000</span>
         </div>
+        <a href="/dev-ui/" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition" title="Open Google ADK Agent Debugger">
+          <i class="fa-solid fa-robot"></i>
+          <span>ADK Web</span>
+        </a>
+        <div class="hidden sm:inline-flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700">
+          <i class="fa-solid fa-user-shield text-blue-600"></i>
+          <span id="officer-email">officer@sf.gov</span>
+        </div>
+        <a href="/logout" class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </a>
       </div>
     </div>
   </header>
@@ -308,16 +320,67 @@
       }, 400);
     }
 
-    function generateAnswer(query) {
+    // Check authenticated user on load
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await fetch('/api/me');
+        const data = await res.json();
+        if (data.authenticated && data.user) {
+          const el = document.getElementById('officer-email');
+          if (el) el.innerText = data.user;
+        }
+      } catch (e) {
+        console.warn('Could not fetch user profile:', e);
+      }
+    });
+
+    async function generateAnswer(query) {
+      const loadingId = 'loading-' + Date.now();
+      appendMessage('<span id="' + loadingId + '"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Consulting CouncilBriefingCoordinator via BigQuery MCP...</span>');
+
+      try {
+        const res = await fetch('/api/agent/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            store_id: 'biz_la_palma_tortilleria',
+            question: query,
+            budget_usd: 20000
+          })
+        });
+        const data = await res.json();
+        const loader = document.getElementById(loadingId);
+        if (data && data.answer) {
+          const modeTag = data.mode ? `<div class="text-[10px] text-blue-600 font-bold uppercase tracking-wider mb-1"><i class="fa-solid fa-bolt mr-1"></i>${data.mode}</div>` : '';
+          const formatted = modeTag + data.answer.replace(/\n/g, '<br>');
+          if (loader && loader.parentElement) {
+            loader.parentElement.innerHTML = formatted;
+          } else {
+            appendMessage(formatted);
+          }
+          return;
+        }
+      } catch (err) {
+        console.warn("ADK API offline, using grounded fallback:", err);
+      }
+
+      // Grounded local fallback if network or endpoint offline
+      const loader = document.getElementById(loadingId);
       const q = query.toLowerCase();
+      let answer = "";
       if (q.includes("why la palma") || q.includes("panaderia") || q.includes("runner-up")) {
-        appendMessage("<strong>Comparison:</strong> Panaderia Sol loses 24% foot traffic, but they sell retail to walk-ins with immediate cashflow. In contrast, <strong>La Palma</strong> sells wholesale (18.5% volume) to Mission Market. Finding new grocery wholesale contracts takes 60–90 days. If La Palma fails, it also damages Hop-2 supplier <em>Mission Fresh Packaging</em>.");
+        answer = "<strong>Comparison:</strong> Panaderia Sol loses 24% foot traffic, but they sell retail to walk-ins with immediate cashflow. In contrast, <strong>La Palma</strong> sells wholesale (18.5% volume) to Mission Market. Finding new grocery wholesale contracts takes 60–90 days. If La Palma fails, it also damages Hop-2 supplier <em>Mission Fresh Packaging</em>.";
       } else if (q.includes("protect") || q.includes("20,000")) {
-        appendMessage("The $20,000 grant provides 60 days of payroll and rent bridge funding. It protects <strong>La Palma's fresh tortilla production</strong> and transitively preserves <strong>$11,500 of business</strong> for <em>Mission Fresh Packaging</em> downstream.");
+        answer = "The $20,000 grant provides 60 days of payroll and rent bridge funding. It protects <strong>La Palma's fresh tortilla production</strong> and transitively preserves <strong>$11,500 of business</strong> for <em>Mission Fresh Packaging</em> downstream.";
       } else if (q.includes("connected") || q.includes("supplier") || q.includes("else")) {
-        appendMessage("Through our multi-hop search, we found: <strong>La Palma</strong> (Hop 1 supplier), <strong>Mission Fresh Packaging</strong> (Hop 2 packaging maker), plus two neighboring retail shops: <strong>Panaderia Sol</strong> (-24% footfall) and <strong>24th St Apothecary</strong> (-16% footfall).");
+        answer = "Through our multi-hop search, we found: <strong>La Palma</strong> (Hop 1 supplier), <strong>Mission Fresh Packaging</strong> (Hop 2 packaging maker), plus two neighboring retail shops: <strong>Panaderia Sol</strong> (-24% footfall) and <strong>24th St Apothecary</strong> (-16% footfall).";
       } else {
-        appendMessage("Based on our BigQuery graph traversal, businesses that hold up downstream suppliers represent the highest risk to the corridor. That's why <strong>La Palma Specialty Tortilleria</strong> is prioritized over standalone storefronts.");
+        answer = "Based on our BigQuery graph traversal, businesses that hold up downstream suppliers represent the highest risk to the corridor. That's why <strong>La Palma Specialty Tortilleria</strong> is prioritized over standalone storefronts.";
+      }
+      if (loader && loader.parentElement) {
+        loader.parentElement.innerHTML = answer;
+      } else {
+        appendMessage(answer);
       }
     }
   </script>
