@@ -20,7 +20,7 @@ CREATE OR REPLACE PROPERTY GRAPH a4i_econ.LocalEconomy
     a4i_econ.employer_blocks
       KEY (block_id)
       LABEL Employer
-      PROPERTIES (block_id, tract, jobs)
+      PROPERTIES ALL COLUMNS
   )
   EDGE TABLES (
     a4i_econ.supplies
@@ -28,11 +28,11 @@ CREATE OR REPLACE PROPERTY GRAPH a4i_econ.LocalEconomy
       SOURCE KEY (supplier_id) REFERENCES businesses_enriched (business_id)
       DESTINATION KEY (buyer_id) REFERENCES businesses_enriched (business_id)
       LABEL Supplies
-      PROPERTIES (intensity, metres),
+      PROPERTIES ALL COLUMNS,
     a4i_econ.draws_footfall_from
       KEY (edge_id)
       SOURCE KEY (block_id) REFERENCES employer_blocks (block_id)
       DESTINATION KEY (business_id) REFERENCES businesses_enriched (business_id)
       LABEL DrawsFootfall
-      PROPERTIES (worker_share, metres)
+      PROPERTIES ALL COLUMNS
   );

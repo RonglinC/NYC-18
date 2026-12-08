@@ -162,6 +162,16 @@ base AS (
   LEFT JOIN footfall_in fi ON b.business_id = fi.business_id
   LEFT JOIN local_comp lc ON b.business_id = lc.business_id
   LEFT JOIN naics_counts nc ON b.naics4 = nc.naics4
+),
+ranked AS (
+  SELECT
+    *,
+    ROUND(0.30 * PERCENT_RANK() OVER (ORDER BY COALESCE(poverty_rate, 0)), 3) AS contrib_poverty,
+    ROUND(0.20 * PERCENT_RANK() OVER (ORDER BY max_supplier_intensity), 3) AS contrib_supplier_conc,
+    ROUND(0.20 * PERCENT_RANK() OVER (ORDER BY top_block_worker_share), 3) AS contrib_footfall_conc,
+    ROUND(0.15 * PERCENT_RANK() OVER (ORDER BY local_competitors), 3) AS contrib_competition,
+    ROUND(0.15 * PERCENT_RANK() OVER (ORDER BY COALESCE(no_vehicle_rate, 0)), 3) AS contrib_no_vehicle
+  FROM base
 )
 SELECT
   *,
@@ -170,12 +180,24 @@ SELECT
     sba_charged_off,
     1.0,
     ROUND(
-      0.30 * PERCENT_RANK() OVER (ORDER BY COALESCE(poverty_rate, 0)) +
-      0.20 * PERCENT_RANK() OVER (ORDER BY max_supplier_intensity) +
-      0.20 * PERCENT_RANK() OVER (ORDER BY top_block_worker_share) +
-      0.15 * PERCENT_RANK() OVER (ORDER BY local_competitors) +
-      0.15 * PERCENT_RANK() OVER (ORDER BY COALESCE(no_vehicle_rate, 0)),
+      contrib_poverty
+      + contrib_supplier_conc
+      + contrib_footfall_conc
+      + contrib_competition
+      + contrib_no_vehicle,
       3
     )
-  ) AS distress_score
-FROM base;
+  ) AS distress_score,
+  -- Human-readable breakdown so the agent & UI can explain the exact score
+  IF(
+    sba_charged_off,
+    'SBA 7(a) loan charged off (hard override to 1.0)',
+    CONCAT(
+      'Poverty ', CAST(ROUND(COALESCE(poverty_rate, 0) * 100, 1) AS STRING), '% (+', CAST(contrib_poverty AS STRING), '), ',
+      'Max Supplier Intensity ', CAST(max_supplier_intensity AS STRING), ' (+', CAST(contrib_supplier_conc AS STRING), '), ',
+      'Top Block Footfall Share ', CAST(top_block_worker_share AS STRING), ' (+', CAST(contrib_footfall_conc AS STRING), '), ',
+      CAST(local_competitors AS STRING), ' Local NAICS Competitors (+', CAST(contrib_competition AS STRING), '), ',
+      'No-Vehicle ', CAST(ROUND(COALESCE(no_vehicle_rate, 0) * 100, 1) AS STRING), '% (+', CAST(contrib_no_vehicle AS STRING), ')'
+    )
+  ) AS distress_explanation
+FROM ranked;
