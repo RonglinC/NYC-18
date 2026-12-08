@@ -23,14 +23,17 @@ tf-bootstrap:
 		-var="region=$(REGION)" \
 		-var="default_budget_usd=150000"
 
-deploy: tf-bootstrap
+deploy:
 	gcloud builds submit --tag "$(IMAGE_URI)" --project="$(PROJECT_ID)" .
-	terraform -chdir=infra/terraform apply -auto-approve \
-		-var="project_id=$(PROJECT_ID)" \
-		-var="region=$(REGION)" \
-		-var="image_uri=$(IMAGE_URI)" \
-		-var="default_budget_usd=150000"
-	@echo "Live URL: $$(terraform -chdir=infra/terraform output -raw service_url)"
+	gcloud run deploy nyc18-social-security \
+		--image "$(IMAGE_URI)" \
+		--platform managed \
+		--region "$(REGION)" \
+		--project "$(PROJECT_ID)" \
+		--allow-unauthenticated \
+		--min-instances 1 \
+		--set-env-vars "GOOGLE_GENAI_USE_VERTEXAI=TRUE,GOOGLE_CLOUD_PROJECT=$(PROJECT_ID),GOOGLE_CLOUD_LOCATION=$(REGION),ADK_MODEL=gemini-2.5-pro"
+	@echo "Live URL: $$(gcloud run services describe nyc18-social-security --region $(REGION) --project $(PROJECT_ID) --format='value(status.url)')"
 
 verify:
 	@APP_URL=$$(terraform -chdir=infra/terraform output -raw service_url); \
