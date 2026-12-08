@@ -439,7 +439,7 @@ async def ask_agent(payload: AgentAskRequest) -> JSONResponse:
             if reply_parts:
                 return JSONResponse(
                     content={
-                        "mode": "Live ADK + Gemini + BigQuery Built-in MCP",
+                        "mode": f"Live ADK ({os.getenv('ADK_MODEL', 'gemini-3.8-flash')}) + BigQuery Built-in MCP",
                         "answer": "\n".join(reply_parts),
                         "cites": [
                             {"id": s["id"], "name": s["name"]}

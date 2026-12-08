@@ -19,12 +19,13 @@ from agent.tools import (
     trace_deep_supply_cascade,
 )
 
-MODEL = os.getenv("ADK_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("ADK_MODEL", "gemini-3.8-flash")
 ENABLE_BIGQUERY_MCP = os.getenv("ENABLE_BIGQUERY_MCP", "true").lower() == "true"
 
 
-def build_root_agent(include_mcp: bool = ENABLE_BIGQUERY_MCP) -> LlmAgent:
+def build_root_agent(model: str | None = None, include_mcp: bool = ENABLE_BIGQUERY_MCP) -> LlmAgent:
     """Assembles the 4-agent ADK coordinator wired to BigQuery Built-in MCP + 3-Tier Cache."""
+    resolved_model = model or os.getenv("ADK_MODEL", "gemini-3.8-flash")
     tools: list = [
         scan_90day_closing_stores,
         trace_deep_supply_cascade,
@@ -37,7 +38,7 @@ def build_root_agent(include_mcp: bool = ENABLE_BIGQUERY_MCP) -> LlmAgent:
 
     return LlmAgent(
         name="CouncilBriefingCoordinator",
-        model=MODEL,
+        model=resolved_model,
         description=(
             "Mission Street Track 3 Supply-Chain Social Security coordinator orchestrating "
             "90-day closure scanning, deep LocalEconomy GQL traversal, 4-factor $150k allocation, "
@@ -46,9 +47,9 @@ def build_root_agent(include_mcp: bool = ENABLE_BIGQUERY_MCP) -> LlmAgent:
         instruction=load_prompt("council_briefing_coordinator"),
         tools=tools,
         sub_agents=[
-            create_closure_risk_scanner_agent(include_mcp=include_mcp),
-            create_upstream_cascade_agent(include_mcp=include_mcp),
-            create_social_security_allocator_agent(),
+            create_closure_risk_scanner_agent(model=resolved_model, include_mcp=include_mcp),
+            create_upstream_cascade_agent(model=resolved_model, include_mcp=include_mcp),
+            create_social_security_allocator_agent(model=resolved_model),
         ],
     )
 
