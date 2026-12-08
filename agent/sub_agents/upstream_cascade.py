@@ -10,7 +10,7 @@ from agent.mcp_bigquery import build_bigquery_mcp_toolset
 from agent.prompts import load_prompt
 from agent.tools import get_local_economy_schema_summary, trace_deep_supply_cascade
 
-MODEL = os.getenv("ADK_MODEL", "gemini-3.8-flash")
+MODEL = os.getenv("ADK_MODEL", "gemini-2.5-pro")
 
 
 def create_upstream_cascade_agent(model: str | None = None, include_mcp: bool = True) -> LlmAgent:
@@ -19,7 +19,7 @@ def create_upstream_cascade_agent(model: str | None = None, include_mcp: bool = 
         tools.append(build_bigquery_mcp_toolset())
     return LlmAgent(
         name="UpstreamCascadeAgent",
-        model=model or os.getenv("ADK_MODEL", "gemini-3.8-flash"),
+        model=model or os.getenv("ADK_MODEL", "gemini-2.5-pro"),
         description=(
             "Traverses GRAPH a4i_econ.LocalEconomy backward (<-[:Supplies]-{1,5}) till root suppliers, "
             "computes 90d revenue lost and supply-chain employees at risk, and maps dotted sibling stores."

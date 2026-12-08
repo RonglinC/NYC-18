@@ -9,13 +9,13 @@ from google.adk.agents import LlmAgent
 from agent.prompts import load_prompt
 from agent.tools import allocate_council_stabilization_pool, trace_deep_supply_cascade
 
-MODEL = os.getenv("ADK_MODEL", "gemini-3.8-flash")
+MODEL = os.getenv("ADK_MODEL", "gemini-2.5-pro")
 
 
 def create_social_security_allocator_agent(model: str | None = None) -> LlmAgent:
     return LlmAgent(
         name="SocialSecurityAllocatorAgent",
-        model=model or os.getenv("ADK_MODEL", "gemini-3.8-flash"),
+        model=model or os.getenv("ADK_MODEL", "gemini-2.5-pro"),
         description=(
             "Splits the City Council stabilization pool ($150k default, interactive slider) across "
             "impacted upstream suppliers by stores supplied, employees at risk, ACS demographics, "

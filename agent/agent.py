@@ -19,13 +19,13 @@ from agent.tools import (
     trace_deep_supply_cascade,
 )
 
-MODEL = os.getenv("ADK_MODEL", "gemini-3.8-flash")
+MODEL = os.getenv("ADK_MODEL", "gemini-2.5-pro")
 ENABLE_BIGQUERY_MCP = os.getenv("ENABLE_BIGQUERY_MCP", "true").lower() == "true"
 
 
 def build_root_agent(model: str | None = None, include_mcp: bool = ENABLE_BIGQUERY_MCP) -> LlmAgent:
     """Assembles the 4-agent ADK coordinator wired to BigQuery Built-in MCP + 3-Tier Cache."""
-    resolved_model = model or os.getenv("ADK_MODEL", "gemini-3.8-flash")
+    resolved_model = model or os.getenv("ADK_MODEL", "gemini-2.5-pro")
     tools: list = [
         scan_90day_closing_stores,
         trace_deep_supply_cascade,
