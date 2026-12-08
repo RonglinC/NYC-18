@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corridor Resilience Grant Advisor — ADK Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo-mark">CR</div>
+      <div>
+        <h1>Corridor Resilience Grant Advisor</h1>
+        <p class="subtitle" id="corridorSubtitle">San Francisco · Central Market Corridor · Powered by Google ADK + BigQuery Graph</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="pill pill-mode" id="agentModePill">ADK Backend Connected</span>
+      <a class="btn btn-secondary" href="/dev-ui/" target="_blank" rel="noopener">Open ADK Web Debugger ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: STORE TABLE ==================== -->
+    <section id="view-table" class="view active">
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card">
+          <span class="kpi-label">Relief Fund Budget</span>
+          <strong class="kpi-value" id="kpiBudget">$50,000</strong>
+          <span class="kpi-note">Central Market Emergency Pool</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Corridor Applicants</span>
+          <strong class="kpi-value" id="kpiApplicants">4</strong>
+          <span class="kpi-note">Click any store to inspect cascade</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">2-Hop Suppliers in Corridor</span>
+          <strong class="kpi-value">86 / 230</strong>
+          <span class="kpi-note">Most street stores are 0-hop leaves</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Corridor Poverty Baseline</span>
+          <strong class="kpi-value">22%</strong>
+          <span class="kpi-note">7 Census Tracts (Real ACS Data)</span>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="card-header">
+          <div>
+            <h2>Grant Applicant Stores</h2>
+            <p class="card-desc">Click any store row to open its <strong>Hidden Business Cases</strong> &amp; <strong>Interactive Supply Cascade Graph</strong>.</p>
+          </div>
+          <button class="btn btn-primary" id="refreshReasoningBtn">✨ Refresh ADK Agent Reasoning</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="store-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Store Name</th>
+                <th style="width: 18%;">Industry</th>
+                <th style="width: 14%;">Money Needed</th>
+                <th style="width: 44%;">Agent Reason — Why This Store Needs the Money</th>
+              </tr>
+            </thead>
+            <tbody id="storeTableBody">
+              <tr><td colspan="4" class="loading-cell">Loading corridor applicants...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: STORE DETAIL + GRAPH ==================== -->
+    <section id="view-detail" class="view">
+      <div class="detail-nav">
+        <button class="btn btn-secondary" id="backToTableBtn">← Back to Store Table</button>
+        <div class="detail-nav-right">
+          <span class="legend-item"><span class="dot dot-seed"></span> Selected Store</span>
+          <span class="legend-item"><span class="dot dot-hop1"></span> Hop 1 Buyer</span>
+          <span class="legend-item"><span class="dot dot-hop2"></span> Hop 2 Hidden Cascade</span>
+          <span class="legend-item"><span class="dot dot-emp"></span> Employer Block (Footfall)</span>
+        </div>
+      </div>
+
+      <div class="card store-hero" id="storeHero"></div>
+
+      <div class="detail-grid">
+        <!-- Left: Interactive Supply Graph -->
+        <div class="card graph-card">
+          <div class="card-header">
+            <div>
+              <h2>Supply &amp; Footfall Cascade Graph</h2>
+              <p class="card-desc">Each node shows the <strong>Store Name</strong> &amp; <strong>Money Needed ($)</strong>. Click <strong>any node</strong> to inspect its hidden business case and connections.</p>
+            </div>
+            <span class="pill pill-modeled">Dashed = MODELED (BEA/LEHD) · SBA = REAL</span>
+          </div>
+
+          <div class="graph-canvas-wrap">
+            <svg id="cascadeSvg" class="cascade-svg" viewBox="0 0 860 500" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+
+          <details class="gql-box">
+            <summary>View Exact BigQuery Property Graph Query (GQL)</summary>
+            <pre id="gqlCode"></pre>
+          </details>
+        </div>
+
+        <!-- Right: Per-Node Inspector (Hidden Case + Connections + ADK Q&A) -->
+        <aside class="card inspector-card" id="nodeInspector">
+          <div class="inspector-header">
+            <span class="badge" id="inspHopBadge">Seed Store</span>
+            <h2 id="inspName">Select a node</h2>
+            <p class="muted" id="inspMeta"></p>
+          </div>
+
+          <div class="money-banner">
+            <div>
+              <span class="money-label">Money Needed / Exposed Buffer</span>
+              <strong class="money-amount" id="inspMoney">$0</strong>
+            </div>
+            <div class="money-sub">
+              <span id="inspSbaBadge" class="badge badge-neutral">SBA Status</span>
+              <span id="inspTractPoverty" class="muted small"></span>
+            </div>
+          </div>
+
+          <div class="inspector-section hidden-case-box">
+            <h3>Hidden Business Case</h3>
+            <p id="inspHiddenCase"></p>
+          </div>
+
+          <div class="inspector-section">
+            <h3>Connections for This Node</h3>
+            <div class="conn-group">
+              <h4>← Incoming Dependencies (Relies On)</h4>
+              <div id="inspIncoming" class="conn-list"></div>
+            </div>
+            <div class="conn-group">
+              <h4>→ Outgoing Exposure (Protects Downstream)</h4>
+              <div id="inspOutgoing" class="conn-list"></div>
+            </div>
+          </div>
+
+          <div class="inspector-section agent-ask-box">
+            <h3>Ask ADK Grant Advisor</h3>
+            <div class="quick-chips">
+              <button class="chip" data-prompt="Explain the hidden business case for this node and why funding matters.">Why fund?</button>
+              <button class="chip" data-prompt="Draft a concise Friday Grant Memo comparing this store against the runner-up.">Draft Grant Memo</button>
+              <button class="chip" data-prompt="Run an equity and BEA industry-bias audit on this choice.">Equity Audit</button>
+            </div>
+            <form id="agentAskForm" class="ask-form">
+              <input type="text" id="agentQuestionInput" placeholder="Ask about this store or cascade..." />
+              <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+            </form>
+            <div id="agentReplyBox" class="agent-reply hidden"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
