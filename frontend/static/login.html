@@ -6,106 +6,415 @@
   <title>Sign In · Corridor Grant Advisor · Mission St Anchor Relief</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Synchronous theme & font initialization to prevent flash
+    (function () {
+      const savedTheme = localStorage.getItem("sf_theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+      if (localStorage.getItem("sf_font") === "hyperlegible") {
+        document.documentElement.classList.add("font-hyperlegible");
+      }
+    })();
+  </script>
   <style>
     :root {
       --bg-canvas: #F8F9FA;
       --bg-surface: #FFFFFF;
+      --bg-surface-subtle: #F1F5F9;
+      --bg-surface-elevated: #FFFFFF;
       --border-default: #E2E8F0;
       --border-strong: #CBD5E1;
       --text-primary: #0F172A;
       --text-secondary: #475569;
       --text-muted: #64748B;
-      --accent-obsidian: #0F172A;
-      --accent-hover: #1E293B;
-      --terminal-green: #166534;
-      --terminal-green-bg: #F0FDF4;
-      --terminal-green-border: #BBF7D0;
-      --danger-text: #991B1B;
-      --danger-bg: #FEF2F2;
-      --danger-border: #FECACA;
+
+      --accent-primary: #166534;
+      --accent-primary-hover: #14532D;
+      --accent-primary-soft: #DCFCE7;
+      --accent-primary-text: #166534;
+      --focus-ring: #2563EB;
+
+      /* Semantic Accents */
+      --anchor-bg: #FEF2F2;
+      --anchor-text: #991B1B;
+      --anchor-border: #EF4444;
+
+      --cascade-stroke: #EA580C;
+      --dotted-stroke: #2563EB;
+      --dotted-bg: #EFF6FF;
+      --dotted-text: #1D4ED8;
+
+      --core-bg: #F0FDFA;
+      --core-text: #0F766E;
+      --core-border: #0D9488;
+
+      --ripple-bg: #FFFBEB;
+      --ripple-text: #B45309;
+      --ripple-border: #F59E0B;
+
+      --caveat-bg: #FEFCE8;
+      --caveat-text: #854D0E;
+      --caveat-border: #EAB308;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --radius-full: 9999px;
-      --shadow-card: 0 0 0 1px rgba(15, 23, 42, 0.08), 0 4px 20px rgba(15, 23, 42, 0.06);
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html.dark {
+      --bg-canvas: #0F172A;
+      --bg-surface: #1E293B;
+      --bg-surface-subtle: #334155;
+      --bg-surface-elevated: #1E293B;
+      --border-default: #334155;
+      --border-strong: #475569;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
 
-    body {
+      --accent-primary: #22C55E;
+      --accent-primary-hover: #16A34A;
+      --accent-primary-soft: #052E16;
+      --accent-primary-text: #4ADE80;
+      --focus-ring: #60A5FA;
+
+      --anchor-bg: #450A0A;
+      --anchor-text: #FCA5A5;
+      --anchor-border: #EF4444;
+
+      --cascade-stroke: #FB923C;
+      --dotted-stroke: #60A5FA;
+      --dotted-bg: #172554;
+      --dotted-text: #93C5FD;
+
+      --core-bg: #042F2E;
+      --core-text: #5EEAD4;
+      --core-border: #14B8A6;
+
+      --ripple-bg: #451A03;
+      --ripple-text: #FCD34D;
+      --ripple-border: #F59E0B;
+
+      --caveat-bg: #422006;
+      --caveat-text: #FDE047;
+      --caveat-border: #EAB308;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 10px 28px rgba(0,0,0,0.4);
+      --shadow-lg: 0 20px 44px rgba(0,0,0,0.6);
+    }
+
+    html.font-hyperlegible {
+      --font-sans: "Atkinson Hyperlegible Next", "Plus Jakarta Sans", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
       background: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 14px;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-    }
-
-    .mono { font-family: var(--font-mono); }
-
-    .login-card {
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-card);
-      border-radius: var(--radius-lg);
-      width: 100%;
-      max-width: 420px;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
-    .card-header {
-      padding: 28px 28px 20px;
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
+    :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+    /* Topbar identical to dashboard */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
       border-bottom: 1px solid var(--border-default);
+    }
+
+    .topbar-inner {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    html.dark .brand-mark { color: #0F172A; }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .badge-live {
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary-text);
+      border-color: var(--accent-primary);
+    }
+
+    .dot-live {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Action Buttons matching dashboard */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface);
+    }
+    .btn-icon {
+      width: 38px;
+      padding: 0;
+    }
+    .btn-primary {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+    }
+    html.dark .btn-primary {
+      color: #0F172A;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+    }
+
+    .portal-card {
+      width: 100%;
+      max-width: 860px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .portal-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Context Column */
+    .portal-context {
+      background: var(--bg-surface-subtle);
+      border-right: 1px solid var(--border-default);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .portal-context-header {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .brand-badge {
+    .corridor-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--dotted-bg);
+      color: var(--dotted-text);
+      border: 1px solid var(--dotted-stroke);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: var(--radius-full);
-      background: var(--terminal-green-bg);
-      color: var(--terminal-green);
-      border: 1px solid var(--terminal-green-border);
       width: fit-content;
     }
 
-    .card-title {
-      font-size: 20px;
+    .portal-headline {
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      line-height: 1.25;
       color: var(--text-primary);
     }
 
-    .card-subtitle {
+    .portal-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
       font-size: 12.5px;
       color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .feature-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .legal-notice {
+      padding: 12px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-size: 11.5px;
+      color: var(--text-muted);
       line-height: 1.45;
     }
 
-    .card-body {
-      padding: 24px 28px 28px;
+    /* Right Form Column */
+    .portal-form-wrap {
+      padding: 32px 28px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      justify-content: center;
+      gap: 20px;
     }
 
-    /* Cheeky Tooltip Box */
+    .form-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .form-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Cheeky Tooltip Box matching Civic Editorial design */
+    .tooltip-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--bg-surface-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
     .tooltip-container {
       position: relative;
       display: inline-flex;
@@ -118,49 +427,52 @@
       gap: 6px;
       font-family: var(--font-mono);
       font-size: 11.5px;
-      color: #2563EB;
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
+      font-weight: 500;
+      color: var(--dotted-text);
+      background: var(--dotted-bg);
+      border: 1px solid var(--dotted-stroke);
       padding: 4px 10px;
-      border-radius: var(--radius-md);
+      border-radius: 6px;
       cursor: pointer;
       user-select: none;
       transition: background 0.15s ease;
     }
     .secret-trigger:hover {
-      background: #DBEAFE;
+      filter: brightness(0.95);
     }
 
     .tooltip-popup {
       position: absolute;
       bottom: calc(100% + 10px);
-      left: 0;
+      right: 0;
       width: 290px;
-      background: var(--accent-obsidian);
+      background: #0F172A;
       color: #FFFFFF;
-      padding: 12px 14px;
+      padding: 14px;
       border-radius: var(--radius-md);
       font-size: 12px;
       line-height: 1.45;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.3);
       z-index: 50;
       opacity: 0;
       visibility: hidden;
       transform: translateY(4px);
       transition: all 0.18s ease;
       pointer-events: none;
+      border: 1px solid #334155;
     }
 
     .tooltip-popup::after {
       content: "";
       position: absolute;
       top: 100%;
-      left: 24px;
+      right: 28px;
       border: 6px solid transparent;
-      border-top-color: var(--accent-obsidian);
+      border-top-color: #0F172A;
     }
 
-    .tooltip-container:hover .tooltip-popup {
+    .tooltip-container:hover .tooltip-popup,
+    .tooltip-container:focus-within .tooltip-popup {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -178,139 +490,190 @@
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .form-input {
       width: 100%;
-      height: 40px;
-      padding: 0 12px;
-      border: 1px solid var(--border-default);
+      padding: 10px 14px;
       border-radius: var(--radius-md);
-      font-family: var(--font-sans);
-      font-size: 13.5px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
       color: var(--text-primary);
-      background: #FAFAFA;
-      outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+      font-size: 13.5px;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
     .form-input:focus {
-      border-color: var(--accent-obsidian);
-      background: #FFFFFF;
-    }
-
-    .btn-submit {
-      width: 100%;
-      height: 42px;
-      background: var(--accent-obsidian);
-      color: #FFFFFF;
-      border: none;
-      border-radius: var(--radius-md);
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.15s ease;
-      margin-top: 4px;
-    }
-    .btn-submit:hover {
-      background: var(--accent-hover);
+      outline: none;
+      border-color: var(--focus-ring);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
 
     .alert-error {
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      color: var(--danger-text);
-      padding: 10px 12px;
+      background: var(--anchor-bg);
+      border: 1px solid var(--anchor-border);
+      color: var(--anchor-text);
+      padding: 10px 14px;
       border-radius: var(--radius-md);
-      font-size: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
       display: none;
     }
 
-    .card-footer {
-      padding: 14px 28px;
-      background: #FAFAFA;
+    .portal-footer {
       border-top: 1px solid var(--border-default);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--text-muted);
+      background: var(--bg-surface);
+      padding: 14px 20px;
       text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
 
-  <div class="login-card">
-    <div class="card-header">
-      <div class="brand-badge">
-        <span>▲</span> Track 3 · Social Security
+  <!-- Topbar matching dashboard -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">▲</div>
+        <div>
+          <h1 class="brand-title">Supply-Chain Social Security</h1>
+          <div class="brand-sub">Mission Street Anchor Closure &amp; Relief Allocation · San Francisco City Council</div>
+        </div>
       </div>
-      <h1 class="card-title">Corridor Grant Advisor</h1>
-      <p class="card-subtitle">
-        City &amp; County of San Francisco · OEWD Emergency Anchor Relief
-      </p>
-    </div>
 
-    <div class="card-body">
-      <!-- Cheeky Hover Tooltip -->
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:12px;font-weight:600;color:var(--text-primary);">Officer Portal Gate</span>
-        
-        <div class="tooltip-container">
-          <div class="secret-trigger">
-            <span>🤫</span> Pssst... Need the login?
+      <div class="topbar-actions">
+        <span class="badge-chip badge-live">
+          <span class="dot-live"></span>
+          SF OEWD Live
+        </span>
+        <span class="badge-chip">
+          BigQuery GQL · 4-Agent ADK
+        </span>
+        <button type="button" class="btn btn-icon" onclick="toggleFont()" title="Toggle Atkinson Hyperlegible" aria-label="Toggle Atkinson Hyperlegible">Aа</button>
+        <button type="button" class="btn btn-icon" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Canvas -->
+  <main class="main-wrap">
+    <div class="portal-card">
+      
+      <!-- Left Context Column -->
+      <div class="portal-context">
+        <div class="portal-context-header">
+          <div class="corridor-pill">
+            <span>🏛️</span> Track 3 · Social Security
           </div>
-          <div class="tooltip-popup">
-            <strong style="display:block;margin-bottom:4px;color:#93C5FD;">Don't worry, we won't tell the City Auditor.</strong>
-            <div style="font-family:var(--font-mono);font-size:11px;margin-bottom:6px;opacity:0.9;">
-              User: <span style="color:#6EE7B7;">officer@sf.gov</span><br/>
-              Pass: <span style="color:#6EE7B7;">mission2026</span>
+          <h2 class="portal-headline">Corridor Grant Advisor</h2>
+          <p class="portal-desc">
+            Decision support workbench for San Francisco City Council grant officers evaluating the 90-day Mission Street anchor closures and upstream supply-chain fragility.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <span class="feature-icon">📊</span>
+              <span><strong>90-Day Closure Directory:</strong> Main stores ranked by employee risk, revenue shock, and cascade depth.</span>
             </div>
-            <button type="button" onclick="autoFill()" style="background:#2563EB;color:#fff;border:none;border-radius:4px;padding:3px 8px;font-size:10px;font-family:var(--font-mono);cursor:pointer;">
-              Auto-Fill for me ⚡
-            </button>
+            <div class="feature-item">
+              <span class="feature-icon">🕸️</span>
+              <span><strong>Deep GQL Supply Cascades:</strong> Tier-1 through Root suppliers with $0 corporate chain exclusions.</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">⚖️</span>
+              <span><strong>4-Factor Civic Allocation:</strong> Bridges 90-day cash flow across Equity, Jobs, and Must-Have weights.</span>
+            </div>
           </div>
+        </div>
+
+        <div class="legal-notice">
+          <strong>Authorized Access:</strong> For San Francisco City Council Grant Officers &amp; Fiscal Evaluators. All sessions logged to BigQuery cache table <code class="mono" style="font-size:11px;color:var(--text-primary);">a4i_econ.agent_query_cache</code>.
         </div>
       </div>
 
-      <!-- Error Box -->
-      <div id="error-box" class="alert-error"></div>
-
-      <form id="login-form" onsubmit="handleLogin(event)" style="display:flex;flex-direction:column;gap:14px;">
-        <div class="form-group">
-          <label for="username" class="form-label">Email or Officer ID</label>
-          <input type="text" id="username" class="form-input" required value="officer@sf.gov" placeholder="officer@sf.gov" />
+      <!-- Right Form Column -->
+      <div class="portal-form-wrap">
+        <div class="form-header">
+          <h3 class="form-title">Officer Sign-In</h3>
+          <p class="form-sub">Authenticate to enter the grant evaluation environment.</p>
         </div>
 
-        <div class="form-group">
-          <label for="password" class="form-label">Password</label>
-          <input type="password" id="password" class="form-input" required value="mission2026" placeholder="••••••••••••" />
+        <!-- Cheeky Tooltip Box matching dashboard style -->
+        <div class="tooltip-bar">
+          <span style="font-size:11.5px;font-weight:600;color:var(--text-secondary);">Audit Gatekeeper</span>
+          
+          <div class="tooltip-container">
+            <button type="button" class="secret-trigger" aria-haspopup="true">
+              <span>🤫</span> Pssst... Need the secret handshake?
+            </button>
+            <div class="tooltip-popup">
+              <strong style="display:block;margin-bottom:6px;color:#93C5FD;font-size:12px;">Don't worry, we won't tell the City Auditor.</strong>
+              <div style="font-family:var(--font-mono);font-size:11px;margin-bottom:10px;line-height:1.6;opacity:0.9;">
+                User: <span style="color:#6EE7B7;">officer@sf.gov</span><br/>
+                Pass: <span style="color:#6EE7B7;">mission2026</span>
+              </div>
+              <button type="button" onclick="autoFill()" style="width:100%;background:#2563EB;color:#fff;border:none;border-radius:6px;padding:6px 10px;font-size:11px;font-family:var(--font-mono);font-weight:600;cursor:pointer;">
+                ⚡ Auto-Fill Credentials
+              </button>
+            </div>
+          </div>
         </div>
 
-        <button type="submit" id="btn-submit" class="btn-submit">
-          <span>Sign In to Dashboard</span>
-          <span>→</span>
-        </button>
-      </form>
-    </div>
+        <!-- Error Alert -->
+        <div id="error-box" class="alert-error" role="alert"></div>
 
-    <div class="card-footer">
-      Google Cloud Run · BigQuery Property Graph · 4-Agent ADK
+        <!-- Sign-In Form -->
+        <form id="login-form" onsubmit="handleLogin(event)" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="form-group">
+            <label for="username" class="form-label">Officer Email</label>
+            <input type="text" id="username" class="form-input" required value="officer@sf.gov" placeholder="officer@sf.gov" autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Security Passcode</label>
+            <input type="password" id="password" class="form-input" required value="mission2026" placeholder="••••••••••••" autocomplete="current-password" />
+          </div>
+
+          <button type="submit" id="btn-submit" class="btn btn-primary" style="width:100%;margin-top:6px;">
+            <span>Sign In to Dashboard</span>
+            <span>→</span>
+          </button>
+        </form>
+      </div>
+
     </div>
-  </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="portal-footer">
+    Google Cloud Run · BigQuery Property Graph (<code class="mono">a4i_econ.LocalEconomy</code>) · 4-Agent ADK · L1/L2/L3 Memory Cache
+  </footer>
 
   <script>
+    // Theme & Accessibility Toggles (shared with dashboard)
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("sf_theme", isDark ? "dark" : "light");
+    }
+
+    function toggleFont() {
+      const isHyper = document.documentElement.classList.toggle("font-hyperlegible");
+      localStorage.setItem("sf_font", isHyper ? "hyperlegible" : "standard");
+    }
+
+    // 1-Click Auto-Fill helper
     function autoFill() {
       document.getElementById("username").value = "officer@sf.gov";
       document.getElementById("password").value = "mission2026";
     }
 
+    // Form Submission & Session Establishment
     async function handleLogin(e) {
       e.preventDefault();
       const errBox = document.getElementById("error-box");
@@ -318,7 +681,7 @@
 
       errBox.style.display = "none";
       btn.disabled = true;
-      btn.innerHTML = "<span>Authenticating...</span>";
+      btn.innerHTML = "<span>Authenticating with OEWD...</span>";
 
       const username = document.getElementById("username").value.trim();
       const password = document.getElementById("password").value.trim();
@@ -331,10 +694,10 @@
         });
         const data = await res.json();
         if (res.ok && data.status === "ok") {
-          btn.innerHTML = "<span>Redirecting...</span>";
+          btn.innerHTML = "<span>Authorized · Redirecting...</span>";
           window.location.href = data.redirect || "/";
         } else {
-          errBox.textContent = data.detail || "Authentication failed. Check your credentials.";
+          errBox.textContent = data.detail || "Authentication failed. Check your officer credentials.";
           errBox.style.display = "block";
           btn.disabled = false;
           btn.innerHTML = "<span>Sign In to Dashboard</span> <span>→</span>";
