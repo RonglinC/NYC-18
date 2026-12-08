@@ -320,7 +320,9 @@
       }, 400);
     }
 
-    // Check authenticated user on load
+    // Check authenticated user on load and fetch live store ID
+    let currentStoreId = "1369810-09-241";
+
     window.addEventListener('DOMContentLoaded', async () => {
       try {
         const res = await fetch('/api/me');
@@ -331,6 +333,16 @@
         }
       } catch (e) {
         console.warn('Could not fetch user profile:', e);
+      }
+
+      try {
+        const storeRes = await fetch('/api/stores');
+        const storeData = await storeRes.json();
+        if (storeData.stores && storeData.stores.length > 0) {
+          currentStoreId = storeData.stores[0].id;
+        }
+      } catch (e) {
+        console.warn('Could not fetch stores list:', e);
       }
     });
 
@@ -343,7 +355,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            store_id: 'biz_la_palma_tortilleria',
+            store_id: currentStoreId,
             question: query,
             budget_usd: 20000
           })

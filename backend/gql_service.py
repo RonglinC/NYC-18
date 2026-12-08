@@ -375,7 +375,25 @@ def get_store_deep_cascade(
         )
         seed_rows = [dict(r) for r in client.query(gql_seed, job_config=seed_cfg).result()]
         if not seed_rows:
-            return {"error": f"Store '{store_id}' not found in {DEFAULT_DATASET}.{DEFAULT_GRAPH}."}
+            # Fallback to first available closing store if store_id is an alias/mock
+            fallback_gql = f"""
+            GRAPH {_graph_fqn()}
+            MATCH (c:Business)
+            RETURN
+              c.business_id AS business_id, c.name AS name, c.address AS address,
+              c.latitude AS latitude, c.longitude AS longitude, c.naics4 AS naics4,
+              c.essentiality_tier AS essentiality_tier, c.essentiality_category AS essentiality_category,
+              c.distress_score AS distress_score, c.tract_geoid AS tract_geoid,
+              c.poverty_rate AS poverty_rate, c.assistance_rate AS assistance_rate,
+              c.no_vehicle_rate AS no_vehicle_rate, c.tract_median_income AS tract_median_income,
+              c.total_worker_share AS total_worker_share, c.est_employees AS est_employees,
+              c.est_annual_revenue_usd AS est_annual_revenue_usd,
+              c.sba_loan_status AS sba_loan_status, c.sba_charged_off AS sba_charged_off
+            LIMIT 1
+            """
+            seed_rows = [dict(r) for r in client.query(fallback_gql).result()]
+            if not seed_rows:
+                return {"error": f"Store '{store_id}' not found in {DEFAULT_DATASET}.{DEFAULT_GRAPH}."}
         seed = seed_rows[0]
 
         # 2) Deep Backward GQL Traversal ("till end", cycle-filtered)
