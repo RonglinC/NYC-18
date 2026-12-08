@@ -3,217 +3,629 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Corridor Grant Advisor - Mission St Anchor Relief</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>Corridor Grant Advisor — Mission St Anchor Relief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    body { font-family: 'Inter', sans-serif; }
-    .chat-bubble-ai { background-color: #f1f5f9; border-radius: 12px 12px 12px 2px; }
-    .chat-bubble-user { background-color: #2563eb; color: white; border-radius: 12px 12px 2px 12px; }
+    :root {
+      --color-paper-white: #fafafa;
+      --color-pure-white: #ffffff;
+      --color-hairline: #ebebeb;
+      --color-ash: #c9c9c9;
+      --color-smoke: #a8a8a8;
+      --color-graphite: #8f8f8f;
+      --color-slate: #7d7d7d;
+      --color-stone: #666666;
+      --color-charcoal: #4d4d4d;
+      --color-obsidian: #171717;
+      --color-carbon: #000000;
+      --color-terminal-green: #297a3a;
+
+      --font-sans: 'Geist', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 2px;
+      --radius-md: 6px;
+      --radius-full: 9999px;
+
+      --shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 0 0 2px #fafafa;
+      --shadow-card-active: 0 0 0 1.5px #171717, 0 0 0 2px #fafafa;
+      --shadow-ghost: 0 0 0 1px #ebebeb;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--color-paper-white);
+      color: var(--color-obsidian);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "calt" 0, "rlig", "ss11";
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.071em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+    }
+
+    /* Sticky 64px Nav Bar — No bottom border, backdrop blur */
+    .topbar {
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 250, 250, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-glyph {
+      color: var(--color-carbon);
+      font-size: 18px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--color-obsidian);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--color-stone);
+      margin-top: 2px;
+    }
+
+    .funds-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: var(--color-pure-white);
+      box-shadow: var(--shadow-ghost);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-stone);
+    }
+
+    .funds-pill strong {
+      color: var(--color-obsidian);
+      font-weight: 500;
+    }
+
+    /* Main 12-Column Grid */
+    .main-grid {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 24px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 20px;
+      align-items: start;
+      flex: 1;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .card-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    /* Vercel Bordered Card (6px radius, stacked hairline ring, zero drop-shadow) */
+    .v-card {
+      background: var(--color-pure-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .v-card-selectable {
+      cursor: pointer;
+    }
+
+    .v-card-selectable:hover {
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22), 0 0 0 2px #fafafa;
+    }
+
+    .v-card-selectable.active {
+      box-shadow: var(--shadow-card-active);
+    }
+
+    /* Monochrome Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--color-paper-white);
+      color: var(--color-charcoal);
+      box-shadow: var(--shadow-ghost);
+    }
+
+    .tag-inverted {
+      background: var(--color-obsidian);
+      color: var(--color-pure-white);
+      box-shadow: none;
+    }
+
+    .tag-green {
+      color: var(--color-terminal-green);
+      background: var(--color-paper-white);
+      box-shadow: var(--shadow-ghost);
+    }
+
+    /* Card Typography */
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .biz-name {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--color-obsidian);
+      margin-top: 8px;
+      line-height: 1.3;
+    }
+
+    .biz-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-stone);
+      margin-top: 2px;
+    }
+
+    .biz-desc {
+      font-size: 13px;
+      color: var(--color-charcoal);
+      margin-top: 10px;
+      line-height: 1.54;
+    }
+
+    .risk-metric {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-obsidian);
+      margin-top: 6px;
+    }
+
+    /* Grant Memo Panel */
+    .memo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-hairline);
+      gap: 12px;
+    }
+
+    .memo-title {
+      font-size: 20px;
+      font-weight: 450;
+      letter-spacing: -0.04em;
+      color: var(--color-obsidian);
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+
+    .memo-amount {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--color-obsidian);
+      line-height: 1.1;
+    }
+
+    .memo-reason {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--color-paper-white);
+      box-shadow: var(--shadow-ghost);
+      font-size: 13px;
+      color: var(--color-charcoal);
+      line-height: 1.54;
+    }
+
+    .memo-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sba-status {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-stone);
+    }
+
+    .sba-status .ok {
+      color: var(--color-terminal-green);
+      font-weight: 500;
+    }
+
+    /* Buttons (Vercel Filled Black & Ghost Outline, 6px radius) */
+    .btn-black {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--color-obsidian);
+      color: var(--color-pure-white);
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 9px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-black:hover { opacity: 0.88; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      color: var(--color-charcoal);
+      border: 0;
+      box-shadow: var(--shadow-ghost);
+      border-radius: var(--radius-md);
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: color 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--color-obsidian);
+      box-shadow: 0 0 0 1px var(--color-ash);
+    }
+
+    .confirm-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--color-paper-white);
+      box-shadow: var(--shadow-ghost);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-terminal-green);
+    }
+
+    .confirm-banner.visible { display: block; }
+
+    /* Right Panel: CLI-Inspired Advisor Assistant */
+    .chat-panel {
+      background: var(--color-pure-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      height: 620px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--color-hairline);
+      background: var(--color-paper-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chat-prompts {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--color-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-prefix {
+      font-size: 11px;
+      color: var(--color-carbon);
+      margin-top: 9px;
+      flex-shrink: 0;
+    }
+
+    .bubble-ai {
+      background: var(--color-paper-white);
+      box-shadow: var(--shadow-ghost);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--color-charcoal);
+      line-height: 1.54;
+      max-width: 88%;
+    }
+
+    .bubble-user {
+      background: var(--color-obsidian);
+      color: var(--color-pure-white);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      max-width: 85%;
+    }
+
+    .chat-form {
+      padding: 12px 16px;
+      border-top: 1px solid var(--color-hairline);
+      background: var(--color-pure-white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 0;
+      box-shadow: var(--shadow-ghost);
+      background: var(--color-paper-white);
+      color: var(--color-obsidian);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    .chat-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 1px var(--color-obsidian);
+      background: var(--color-pure-white);
+    }
+
+    .chat-input::placeholder { color: var(--color-smoke); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+<body>
 
-  <!-- Clean, Simple Header -->
-  <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 sticky top-0 z-30 shadow-xs">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-      <div class="flex items-center space-x-2.5">
-        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm">
-          <i class="fa-solid fa-landmark"></i>
-        </div>
+  <!-- Top Nav Bar (64px sticky, #fafafa blur, ▲ glyph) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-glyph" aria-hidden="true">▲</span>
         <div>
-          <h1 class="text-base font-bold text-slate-900 leading-tight">Corridor Grant Advisor</h1>
-          <p class="text-xs text-slate-500">Mission Street Corridor &bull; Emergency Micro-Grant Allocation</p>
+          <h1 class="brand-title">Corridor Grant Advisor</h1>
+          <div class="brand-sub">MISSION STREET CORRIDOR · EMERGENCY MICRO-GRANT ALLOCATION</div>
         </div>
       </div>
-      <div class="flex items-center gap-3">
-        <div class="bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 flex items-center gap-2">
-          <span>Available Funds:</span>
-          <span class="text-blue-700 font-extrabold text-sm">$20,000</span>
-        </div>
+      <div class="funds-pill">
+        <span>AVAILABLE FUNDS</span>
+        <strong>$20,000</strong>
       </div>
     </div>
   </header>
 
-  <!-- Core Layout: Left (Businesses & Selected Grant Memo) | Right (ADK Chatbot) -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-5">
+  <!-- Main 2-Column Layout -->
+  <main class="main-grid">
 
-    <!-- LEFT AREA: The Core Decision View (7 cols) -->
-    <div class="lg:col-span-7 space-y-4">
+    <!-- LEFT COLUMN: Situation, Exposed Businesses, Grant Award Memo -->
+    <div class="stack">
 
-      <!-- Simple Situation Box -->
-      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-            Anchor Closing in 90 Days: Mission Market & Provisions
-          </span>
-          <span class="text-xs text-slate-400">2450 Mission St</span>
+      <!-- Situation Card -->
+      <section class="v-card" aria-label="Anchor Closure Summary">
+        <div class="card-row">
+          <span class="tag tag-inverted">ANCHOR CLOSING IN 90 DAYS · MISSION MARKET &amp; PROVISIONS</span>
+          <span class="eyebrow">2450 MISSION ST</span>
         </div>
-        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-          Because this grocery store is closing, businesses connected to it are at risk. Here are the exposed businesses found by the system. Select one to review and grant funds.
+        <p class="biz-desc">
+          Because this grocery store is closing, businesses connected to it are at risk. Select an exposed business below to review its supply-chain impact and allocate funds.
         </p>
-      </div>
+      </section>
 
-      <!-- Business Cards List -->
-      <div class="space-y-2.5">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">
-          Businesses Exposed to the Closure
-        </div>
+      <!-- Exposed Businesses List -->
+      <section class="card-stack" aria-label="Businesses Exposed to the Closure">
+        <div class="eyebrow" style="padding: 0 2px;">Businesses Exposed to the Closure</div>
 
-        <!-- Business 1 (Top Recommended) -->
-        <div id="card-lapalma" onclick="selectBusiness('lapalma')" class="cursor-pointer bg-white rounded-xl border-2 border-blue-600 p-3.5 shadow-xs hover:shadow transition relative">
-          <div class="flex justify-between items-start">
+        <!-- Business 1 -->
+        <div id="card-lapalma" onclick="selectBusiness('lapalma')" class="v-card v-card-selectable active" role="button" tabindex="0">
+          <div class="card-row">
             <div>
-              <span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded">
-                Upstream Food Maker
-              </span>
-              <h3 class="text-sm font-bold text-slate-900 mt-1">La Palma Specialty Tortilleria</h3>
-              <p class="text-xs text-slate-500">2884 24th St (3-min walk)</p>
+              <span class="tag">Upstream Food Maker</span>
+              <h3 class="biz-name">La Palma Specialty Tortilleria</h3>
+              <div class="biz-meta">2884 24th St · 3-min walk</div>
             </div>
-            <div class="text-right">
-              <span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-                #1 Recommended
-              </span>
-              <span class="block text-xs font-bold text-rose-600 mt-1">$22,000 monthly risk</span>
+            <div style="text-align:right;">
+              <span class="tag tag-inverted">#1 Recommended</span>
+              <span class="risk-metric">$22,000 monthly risk</span>
             </div>
           </div>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+          <p class="biz-desc">
             Supplies fresh tortillas directly to the grocery store (18.5% of their total business). Takes 2–3 months to find replacement buyers.
           </p>
         </div>
 
-        <!-- Business 2 (Runner-Up Storefront) -->
-        <div id="card-panaderia" onclick="selectBusiness('panaderia')" class="cursor-pointer bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs hover:border-slate-300 transition">
-          <div class="flex justify-between items-start">
+        <!-- Business 2 -->
+        <div id="card-panaderia" onclick="selectBusiness('panaderia')" class="v-card v-card-selectable" role="button" tabindex="0">
+          <div class="card-row">
             <div>
-              <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
-                Nearby Storefront
-              </span>
-              <h3 class="text-sm font-bold text-slate-900 mt-1">Panaderia Sol & Cafe</h3>
-              <p class="text-xs text-slate-500">Next door to grocery store</p>
+              <span class="tag">Nearby Storefront</span>
+              <h3 class="biz-name">Panaderia Sol &amp; Cafe</h3>
+              <div class="biz-meta">Next door to grocery store</div>
             </div>
-            <div class="text-right">
-              <span class="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
-                #2 Runner-Up
-              </span>
-              <span class="block text-xs font-bold text-slate-700 mt-1">-24% walk-in shoppers</span>
+            <div style="text-align:right;">
+              <span class="tag">#2 Runner-Up</span>
+              <span class="risk-metric">-24% walk-in shoppers</span>
             </div>
           </div>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+          <p class="biz-desc">
             Bakery café relying on morning shoppers. Direct walk-in cashflow, but has no downstream suppliers depending on it.
           </p>
         </div>
 
-        <!-- Business 3 (Pharmacy) -->
-        <div id="card-apothecary" onclick="selectBusiness('apothecary')" class="cursor-pointer bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs hover:border-slate-300 transition">
-          <div class="flex justify-between items-start">
+        <!-- Business 3 -->
+        <div id="card-apothecary" onclick="selectBusiness('apothecary')" class="v-card v-card-selectable" role="button" tabindex="0">
+          <div class="card-row">
             <div>
-              <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded">
-                Community Health
-              </span>
-              <h3 class="text-sm font-bold text-slate-900 mt-1">24th St Community Apothecary</h3>
-              <p class="text-xs text-slate-500">140m walk away</p>
+              <span class="tag">Community Health</span>
+              <h3 class="biz-name">24th St Community Apothecary</h3>
+              <div class="biz-meta">140m walk away</div>
             </div>
-            <div class="text-right">
-              <span class="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
-                #3 Priority
-              </span>
-              <span class="block text-xs font-bold text-slate-700 mt-1">-16% foot traffic</span>
+            <div style="text-align:right;">
+              <span class="tag">#3 Priority</span>
+              <span class="risk-metric">-16% foot traffic</span>
             </div>
           </div>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+          <p class="biz-desc">
             Neighborhood pharmacy. Steady prescription business helps buffer foot traffic decline.
           </p>
         </div>
-      </div>
+      </section>
 
-      <!-- Selected Grant Memo & Award Action -->
-      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+      <!-- Selected Grant Award Memo -->
+      <section class="v-card" aria-label="Grant Award Memo">
+        <div class="memo-header">
           <div>
-            <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Grant Award Memo</span>
-            <h3 id="memo-name" class="text-base font-bold text-slate-900">La Palma Specialty Tortilleria</h3>
+            <div class="eyebrow">Grant Award Memo</div>
+            <h3 id="memo-name" class="memo-title">La Palma Specialty Tortilleria</h3>
           </div>
-          <div class="text-right">
-            <span class="text-[10px] text-slate-400 block font-medium">Recommended Grant</span>
-            <span id="memo-amount" class="text-xl font-extrabold text-blue-600">$20,000</span>
+          <div style="text-align:right;">
+            <div class="eyebrow">Recommended Grant</div>
+            <div id="memo-amount" class="memo-amount">$20,000</div>
           </div>
         </div>
 
-        <div class="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-100" id="memo-reason">
+        <div id="memo-reason" class="memo-reason">
           <strong>Why fund this business:</strong> La Palma makes fresh food and loses 18.5% of its wholesale income when Mission Market closes. Giving them the grant also protects <em>Mission Fresh Packaging</em> (their local box supplier).
         </div>
 
-        <div class="pt-1 flex items-center justify-between">
-          <span class="text-xs text-slate-500">SBA Records: <strong>Verified (0 defaults)</strong></span>
-          <button onclick="approveAward()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg text-xs shadow-xs transition flex items-center gap-1.5">
-            <i class="fa-solid fa-check"></i> Approve $20,000 Grant
+        <div class="memo-footer">
+          <span class="sba-status">SBA RECORDS: <span class="ok">✓ Verified (0 defaults)</span></span>
+          <button type="button" onclick="approveAward()" class="btn-black">
+            ✓ Approve Grant
           </button>
         </div>
-        <div id="memo-success" class="hidden text-xs text-center p-2 rounded bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200"></div>
-      </div>
+        <div id="memo-success" class="confirm-banner" role="status"></div>
+      </section>
 
     </div>
 
-    <!-- RIGHT AREA: ADK-Style AI Grant Chatbot (5 cols) -->
-    <div class="lg:col-span-5 flex flex-col h-[600px] bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-      
-      <!-- Chat Header -->
-      <div class="p-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-        <div class="flex items-center space-x-2">
-          <div class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">
-            <i class="fa-solid fa-robot"></i>
-          </div>
+    <!-- RIGHT COLUMN: Advisor Assistant (CLI-styled on White Paper) -->
+    <aside class="chat-panel" aria-label="Advisor Assistant">
+      <div class="chat-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="color:#000000;font-size:13px;" aria-hidden="true">▲</span>
           <div>
-            <div class="text-xs font-bold text-slate-900">Advisor Assistant (ADK Web)</div>
-            <div class="text-[10px] text-slate-500 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ready to answer questions
-            </div>
+            <div style="font-size:13px;font-weight:500;color:var(--color-obsidian);">Advisor Assistant (ADK Web)</div>
+            <div class="mono" style="font-size:11px;color:var(--color-terminal-green);">✓ Ready to answer questions</div>
           </div>
         </div>
-        <span class="text-[10px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
-          Gemini Agent
-        </span>
+        <span class="tag">GEMINI AGENT</span>
       </div>
 
-      <!-- Quick Question Prompts -->
-      <div class="p-2 border-b border-slate-100 bg-white flex flex-wrap gap-1.5 text-[11px]">
-        <button onclick="askPrompt('Why La Palma over Panaderia?')" class="bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 px-2 py-1 rounded border border-slate-200 transition">
+      <div class="chat-prompts">
+        <button type="button" onclick="askPrompt('Why La Palma over Panaderia?')" class="btn-ghost">
           Why La Palma over Panaderia?
         </button>
-        <button onclick="askPrompt('What does the $20,000 actually protect?')" class="bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 px-2 py-1 rounded border border-slate-200 transition">
+        <button type="button" onclick="askPrompt('What does the $20,000 actually protect?')" class="btn-ghost">
           What does $20,000 protect?
         </button>
-        <button onclick="askPrompt('Are there any other suppliers connected?')" class="bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 px-2 py-1 rounded border border-slate-200 transition">
+        <button type="button" onclick="askPrompt('Are there any other suppliers connected?')" class="btn-ghost">
           Who else is connected?
         </button>
       </div>
 
-      <!-- Chat History Scrollbox -->
-      <div id="chat-messages" class="flex-1 p-3.5 space-y-3 overflow-y-auto text-xs">
-        
-        <!-- Welcome Message -->
-        <div class="flex items-start space-x-2">
-          <div class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] shrink-0 mt-0.5">
-            <i class="fa-solid fa-robot"></i>
-          </div>
-          <div class="chat-bubble-ai p-3 text-slate-700 max-w-[85%] leading-relaxed border border-slate-200">
+      <div id="chat-messages" class="chat-messages">
+        <div class="msg-row">
+          <span class="msg-prefix" aria-hidden="true">▲</span>
+          <div class="bubble-ai">
             Hello Sarah. I've analyzed the Mission Street corridor using our multi-hop graph. <strong>Mission Market's</strong> closure threatens 5 connected businesses. Ask me anything about why La Palma is recommended or how the decision was made.
           </div>
         </div>
-
       </div>
 
-      <!-- Chat Input Field -->
-      <form onsubmit="handleSend(event)" class="p-2.5 border-t border-slate-200 bg-white flex items-center gap-2">
-        <input id="chat-input" type="text" placeholder="Ask about businesses, supply chains, or reasoning..." class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-blue-600 text-slate-800">
-        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1">
-          <span>Send</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
-        </button>
+      <form onsubmit="handleSend(event)" class="chat-form">
+        <input id="chat-input" type="text" class="chat-input" placeholder="Ask about businesses, supply chains, or reasoning..." aria-label="Ask Advisor Assistant">
+        <button type="submit" class="btn-black">Send</button>
       </form>
-
-    </div>
+    </aside>
 
   </main>
 
@@ -239,15 +651,8 @@
     function selectBusiness(id) {
       ['lapalma', 'panaderia', 'apothecary'].forEach(k => {
         const el = document.getElementById('card-' + k);
-        if (el) {
-          el.className = "cursor-pointer bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs hover:border-slate-300 transition";
-        }
+        if (el) el.classList.toggle('active', k === id);
       });
-      const active = document.getElementById('card-' + id);
-      if (active) {
-        active.className = "cursor-pointer bg-white rounded-xl border-2 border-blue-600 p-3.5 shadow-xs hover:shadow transition relative";
-      }
-
       const item = data[id];
       if (item) {
         document.getElementById('memo-name').innerText = item.name;
@@ -260,29 +665,18 @@
       const name = document.getElementById('memo-name').innerText;
       const amt = document.getElementById('memo-amount').innerText;
       const el = document.getElementById('memo-success');
-      el.innerText = `Approved! ${amt} grant allocated to ${name}.`;
-      el.classList.remove('hidden');
-      setTimeout(() => el.classList.add('hidden'), 5000);
+      el.innerText = `✓ Approved: ${amt} grant allocated to ${name}.`;
+      el.classList.add('visible');
+      setTimeout(() => el.classList.remove('visible'), 5000);
     }
 
-    // Chatbot response simulation
     function appendMessage(text, isUser = false) {
       const box = document.getElementById('chat-messages');
       const div = document.createElement('div');
-      div.className = isUser ? "flex items-start justify-end" : "flex items-start space-x-2";
-      
-      if (isUser) {
-        div.innerHTML = `<div class="chat-bubble-user p-2.5 max-w-[85%] leading-relaxed">${text}</div>`;
-      } else {
-        div.innerHTML = `
-          <div class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] shrink-0 mt-0.5">
-            <i class="fa-solid fa-robot"></i>
-          </div>
-          <div class="chat-bubble-ai p-3 text-slate-700 max-w-[85%] leading-relaxed border border-slate-200">
-            ${text}
-          </div>
-        `;
-      }
+      div.className = isUser ? 'msg-row user' : 'msg-row';
+      div.innerHTML = isUser
+        ? `<div class="bubble-user">${text}</div>`
+        : `<span class="msg-prefix" aria-hidden="true">▲</span><div class="bubble-ai">${text}</div>`;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
     }
@@ -292,26 +686,20 @@
       const input = document.getElementById('chat-input');
       const q = input.value.trim();
       if (!q) return;
-      
       appendMessage(q, true);
       input.value = "";
-      
-      setTimeout(() => {
-        generateAnswer(q);
-      }, 500);
+      setTimeout(() => generateAnswer(q), 400);
     }
 
     function askPrompt(text) {
       appendMessage(text, true);
-      setTimeout(() => {
-        generateAnswer(text);
-      }, 400);
+      setTimeout(() => generateAnswer(text), 350);
     }
 
     function generateAnswer(query) {
       const q = query.toLowerCase();
       if (q.includes("why la palma") || q.includes("panaderia") || q.includes("runner-up")) {
-        appendMessage("<strong>Comparison:</strong> Panaderia Sol loses 24% foot traffic, but they sell retail to walk-ins with immediate cashflow. In contrast, <strong>La Palma</strong> sells wholesale (18.5% volume) to Mission Market. Finding new grocery wholesale contracts takes 60–90 days. If La Palma fails, it also damages Hop-2 supplier <em>Mission Fresh Packaging</em>.");
+        appendMessage("<strong>Comparison:</strong> Panaderia Sol loses 24% foot traffic, but sells retail to walk-ins with immediate cashflow. In contrast, <strong>La Palma</strong> sells wholesale (18.5% volume) to Mission Market. Finding new grocery wholesale contracts takes 60–90 days, and failure also impacts Hop-2 supplier <em>Mission Fresh Packaging</em>.");
       } else if (q.includes("protect") || q.includes("20,000")) {
         appendMessage("The $20,000 grant provides 60 days of payroll and rent bridge funding. It protects <strong>La Palma's fresh tortilla production</strong> and transitively preserves <strong>$11,500 of business</strong> for <em>Mission Fresh Packaging</em> downstream.");
       } else if (q.includes("connected") || q.includes("supplier") || q.includes("else")) {
