@@ -240,6 +240,99 @@
     .store-name { font-size: 15px; font-weight: 700; color: var(--text-primary); }
     .muted { font-size: 12px; color: var(--text-muted); }
 
+    /* Plain-English Metric Explainer Bar */
+    .metrics-explainer {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-surface-subtle);
+      border-bottom: 1px solid var(--border-default);
+    }
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .metric-term {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .term-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-jobs { background: var(--ripple-text); }
+    .dot-rev { background: var(--cascade-text); }
+    .dot-depth { background: var(--accent-primary-text); }
+    .metric-definition {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    /* Structured Reason of City Impact */
+    .impact-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .impact-line {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .impact-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .impact-badge-role {
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary-text);
+      border: 1px solid var(--border-default);
+    }
+    .impact-badge-ripple {
+      background: var(--cascade-bg);
+      color: var(--cascade-text);
+      border: 1px solid var(--cascade-border);
+    }
+    .impact-badge-collateral {
+      background: var(--ripple-bg);
+      color: var(--ripple-text);
+      border: 1px solid var(--ripple-border);
+    }
+    .impact-line-text {
+      color: var(--text-primary);
+    }
+    .impact-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
     /* View 2 Hero & Segmented Controls */
     .hero {
       background: var(--bg-surface); border: 1px solid var(--border-default);
@@ -533,18 +626,35 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Main Stores Projected to Close in the Next 90 Days</h2>
-            <p class="card-sub">Ranked by upstream employee risk, revenue shock, and cascade depth. Select any store to open its deep backward cascade (till root), dotted sibling network, and Council payout split.</p>
+            <p class="card-sub">Ranked by the overall economic damage their closure inflicts on community residents and regional suppliers. Select any store to open its full backward supply cascade, sibling storefront network, and Council relief allocation.</p>
           </div>
           <span class="pill">Click any row → Deep Impact Page</span>
         </div>
+
+        <!-- Plain-English Metric Definitions Bar -->
+        <div class="metrics-explainer">
+          <div class="metric-item">
+            <div class="metric-term"><span class="term-dot dot-jobs"></span>Upstream Employee Risk</div>
+            <div class="metric-definition">Total workers at independent local bakeries, distributors, and delivery fleets facing immediate layoff when this storefront stops ordering.</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-term"><span class="term-dot dot-rev"></span>90-Day Revenue Shock</div>
+            <div class="metric-definition">Immediate dollar cash-flow loss hitting suppliers over the next 90 days from cancelled purchase orders and unpaid invoices.</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-term"><span class="term-dot dot-depth"></span>Cascade Depth (Supplier Tiers)</div>
+            <div class="metric-definition">How far back the shutdown spreads: <strong>Tier 1</strong> = direct food/supply vendors; <strong>Tier 2</strong> = secondary freight/processors; <strong>Tier 3 (Root)</strong> = raw grain mills &amp; farms.</div>
+          </div>
+        </div>
+
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th style="width:23%;">Closing Main Store</th>
-                <th style="width:14%;">Countdown &amp; Risk</th>
-                <th style="width:18%;">Upstream Employees Out of Business</th>
-                <th style="width:34%;">Reason of Impact to the City</th>
+                <th style="width:22%;">Closing Main Store</th>
+                <th style="width:13%;">Countdown &amp; Risk</th>
+                <th style="width:18%;">Upstream Employee Risk</th>
+                <th style="width:36%;">Reason of Impact to the City (Anchor Role · Supply Ripple · Collateral Damage)</th>
                 <th style="width:11%;">Action</th>
               </tr>
             </thead>
@@ -769,7 +879,10 @@
         naics4: "4451", category: "Groceries & Daily Food",
         days: 38, prob: 0.89,
         trigger: "16th St Anchor Block Exit (1,650 workers lost) + Lease Shock",
-        cityReason: "Primary weekday grocery & fresh-food anchor for 4,200 transit-dependent Mission residents (38% no-vehicle households). Closure cascades 3 hops upstream across 5 independent food & cold-chain suppliers, threatening 41 supply-chain jobs and disrupting supplies to 14 other Mission St storefronts.",
+        cityReason: "Primary grocery & fresh-food anchor for 4,200 transit riders (38% car-free households). Closure cuts purchase orders across 3 supplier tiers (local masa bakeries & produce wholesalers → cold storage freight → grain mills), threatening 41 supply-chain jobs and disrupting deliveries to 14 other Mission Street restaurants.",
+        anchorRole: "Essential fresh-food and grocery anchor serving 4,200 transit riders (38% car-free households).",
+        supplyRipple: "Cuts off purchase orders across 3 supplier tiers (local masa bakeries & produce wholesalers → cold storage freight → grain mills & bio-packaging).",
+        collateralDamage: "Threatens 41 supply-chain jobs and disrupts ingredient deliveries to 14 other Mission Street restaurants.",
         suppliers: [
           {
             id: "sup_la_palma", name: "La Palma Masa & Tortilla Co.", hop: 1, parentId: "store_mission_market",
@@ -844,7 +957,10 @@
         naics4: "4461", category: "Medical & Pharmacy",
         days: 54, prob: 0.82,
         trigger: "16th St Office Relocation + Reimbursement Margin Squeeze",
-        cityReason: "Serves 1,900 low-income seniors (23% 65+ tract share) with same-day prescriptions and medical supplies. Closure hits 3 specialized medical & courier suppliers (2 hops deep), putting 22 healthcare-logistics employees at risk and cutting off 6 neighborhood clinics.",
+        cityReason: "Serves 1,900 low-income seniors (23% elderly tract share) with same-day prescriptions and medical supplies. Closure halts orders across 2 supplier tiers (medical distributors & couriers → sterile vial makers), putting 22 healthcare-logistics employees at risk and severing deliveries to 6 community clinics.",
+        anchorRole: "Lifeline neighborhood pharmacy providing same-day prescriptions to 1,900 low-income seniors (23% elderly tract share).",
+        supplyRipple: "Halts orders across 2 supplier tiers (independent medical distributors & same-day barrio couriers → sterile vial manufacturers).",
+        collateralDamage: "Puts 22 healthcare-logistics jobs at risk and severs medication delivery to 6 community clinics and senior homes.",
         suppliers: [
           {
             id: "sup_med_dist", name: "SF Independent Med-Supply", hop: 1, parentId: "store_mission_clinic",
@@ -883,7 +999,10 @@
         naics4: "7225", category: "Weekday Lunch & Dining",
         days: 67, prob: 0.76,
         trigger: "Direct 16th St Anchor Footfall Collapse (-52% Lunch Trade)",
-        cityReason: "Direct footfall casualty of the 1,650-worker block exit. Propagates revenue losses backward into an independent coffee roaster and specialty linen service (16 supply-chain jobs threatened across 2 hops).",
+        cityReason: "Direct footfall casualty of the 1,650-worker block exit. Propagates revenue losses across 2 supplier tiers (artisan coffee roasters & commercial kitchen laundry → green bean importers), threatening 16 specialty food-service jobs and destabilizing supply volume for 14 partner neighborhood cafes.",
+        anchorRole: "Neighborhood dining anchor anchoring footfall at the 16th Street corridor junction.",
+        supplyRipple: "Propagates revenue losses across 2 supplier tiers (local artisan coffee roasters & commercial kitchen laundry → green bean importers).",
+        collateralDamage: "Endangers 16 specialty food-service jobs and destabilizes supply volume for 14 partner neighborhood cafes.",
         suppliers: [
           {
             id: "sup_roaster", name: "Mission Artisan Coffee Roasters", hop: 1, parentId: "store_bistro_16",
@@ -922,7 +1041,10 @@
         naics4: "4481", category: "Luxury & Fashion Apparel",
         days: 81, prob: 0.71,
         trigger: "Declining Discretionary Footfall",
-        cityReason: "Low systemic city impact: discretionary luxury fashion store in a lower-poverty tract (11% poverty) with shallow 1-hop supply exposure (only 3 supply-chain employees at risk). Demonstrates why the allocator avoids over-funding nice-to-have tiers.",
+        cityReason: "Low systemic city impact: discretionary boutique fashion store in a lower-poverty tract (11% poverty) with shallow 1-tier supply exposure (putting only 3 non-essential jobs at risk). Demonstrates why Council formula avoids over-funding nice-to-have luxury tiers.",
+        anchorRole: "Discretionary boutique apparel store in a lower-poverty corridor segment (11% tract poverty).",
+        supplyRipple: "Isolated to 1 direct supplier tier (single boutique silk and custom garment trim workshop).",
+        collateralDamage: "Low systemic impact: puts only 3 non-essential jobs at risk; zero food, health, or essential supply dependencies.",
         suppliers: [
           {
             id: "sup_silk_studio", name: "Studio Luxe Silk & Trim", hop: 1, parentId: "store_luxe_fashion",
@@ -1029,6 +1151,7 @@
         const jobs = st.suppliers.reduce((a, s) => a + s.jobsRisk, 0);
         const rev = st.suppliers.reduce((a, s) => a + s.revLost90d, 0);
         const hops = Math.max(...st.suppliers.map(s => s.hop));
+        const tierWord = hops === 1 ? "1 supplier tier" : `${hops} supplier tiers`;
         return `
           <tr class="clickable" data-open-store="${st.id}">
             <td>
@@ -1041,12 +1164,25 @@
             </td>
             <td>
               <strong class="tabular" style="font-size:15px;color:var(--ripple-text);">${jobs} employees</strong>
-              <div class="muted">${st.suppliers.length} suppliers · ${hops} hops deep</div>
+              <div class="muted">${st.suppliers.length} suppliers · ${tierWord}</div>
               <div class="muted tabular">${fmt(rev)} 90d rev shock</div>
             </td>
             <td>
-              <div>${st.cityReason}</div>
-              <div class="muted" style="margin-top:4px;">Trigger: ${st.trigger}</div>
+              <div class="impact-breakdown">
+                <div class="impact-line">
+                  <span class="impact-badge impact-badge-role">Anchor Role</span>
+                  <span class="impact-line-text">${st.anchorRole || st.cityReason}</span>
+                </div>
+                <div class="impact-line">
+                  <span class="impact-badge impact-badge-ripple">Supply Ripple</span>
+                  <span class="impact-line-text">${st.supplyRipple || "Spreads upstream across independent regional vendors and delivery services."}</span>
+                </div>
+                <div class="impact-line">
+                  <span class="impact-badge impact-badge-collateral">Collateral Fallout</span>
+                  <span class="impact-line-text">${st.collateralDamage || "Destabilizes cash flows for shared suppliers and partner storefronts."}</span>
+                </div>
+              </div>
+              <div class="impact-trigger">⚡ Trigger: ${st.trigger}</div>
             </td>
             <td><button type="button" class="btn btn-primary btn-sm">Inspect →</button></td>
           </tr>

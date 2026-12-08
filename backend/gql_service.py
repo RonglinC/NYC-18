@@ -143,10 +143,11 @@ def _build_city_impact_reason(row: dict[str, Any], upstream_cnt: int, max_hops: 
         if tier == "CORE_CORRIDOR"
         else "Discretionary / nice-to-have storefront"
     )
+    tier_word = "tier" if max_hops == 1 else "tiers"
     return (
         f"{tier_label} ({cat}) in Census tract {tract} ({pov_pct}% poverty, {nocar_pct}% no-vehicle households, "
-        f"~{footfall:,} allocated daytime workers). Projected closure ripples {max_hops} hops upstream across "
-        f"{upstream_cnt} supply-chain businesses, threatening ~{jobs_risk} local supply-chain jobs."
+        f"~{footfall:,} allocated daytime workers). Projected closure cuts purchase orders across {max_hops} supplier {tier_word} "
+        f"({upstream_cnt} independent local businesses), threatening ~{jobs_risk} supply-chain workers."
     )
 
 
