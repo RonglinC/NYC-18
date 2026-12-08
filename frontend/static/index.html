@@ -3,57 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Corridor Resilience Grant Advisor — ADK Dashboard</title>
+  <title>Mission Street Anchor Closure — ADK HITL Grant Dashboard</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <div class="logo-mark">CR</div>
+      <div class="logo-mark">M3</div>
       <div>
-        <h1>Corridor Resilience Grant Advisor</h1>
-        <p class="subtitle" id="corridorSubtitle">San Francisco · Central Market Corridor · Powered by Google ADK + BigQuery Graph</p>
+        <h1>Mission Street Anchor-Closure Grant Advisor</h1>
+        <p class="subtitle">Track 3: Proactive Discovery · Layer 1 (Footfall + &lt;-[:Supplies]-) · Layer 2 (ADK) · Layer 3 (HITL)</p>
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill pill-mode" id="agentModePill">ADK Backend Connected</span>
+      <span class="pill pill-mode">Mission St · 20 Tracts · 1,650-Worker Anchor</span>
       <a class="btn btn-secondary" href="/dev-ui/" target="_blank" rel="noopener">Open ADK Web Debugger ↗</a>
     </div>
   </header>
 
   <main class="container">
-    <!-- ==================== VIEW 1: STORE TABLE ==================== -->
+    <!-- ==================== VIEW 1: STORE TABLE + HITL CONTROLS ==================== -->
     <section id="view-table" class="view active">
-      <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi-grid">
         <div class="kpi-card">
-          <span class="kpi-label">Relief Fund Budget</span>
+          <span class="kpi-label">Anchor Shock Event</span>
+          <strong class="kpi-value" style="font-size:1.15rem;">1,650 Workers</strong>
+          <span class="kpi-note">Mission &amp; 16th St Block · 90-Day Notice</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Relief Fund Allocated</span>
           <strong class="kpi-value" id="kpiBudget">$50,000</strong>
-          <span class="kpi-note">Central Market Emergency Pool</span>
+          <span class="kpi-note" id="kpiRemaining">$0 remaining of $50,000 pool</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Corridor Applicants</span>
-          <strong class="kpi-value" id="kpiApplicants">4</strong>
-          <span class="kpi-note">Click any store to inspect cascade</span>
+          <span class="kpi-label">Mission Street Corridor</span>
+          <strong class="kpi-value">174 Stores</strong>
+          <span class="kpi-note">50 Industries · 35 Multi-Hop Suppliers</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">2-Hop Suppliers in Corridor</span>
-          <strong class="kpi-value">86 / 230</strong>
-          <span class="kpi-note">Most street stores are 0-hop leaves</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Corridor Poverty Baseline</span>
-          <strong class="kpi-value">22%</strong>
-          <span class="kpi-note">7 Census Tracts (Real ACS Data)</span>
+          <span class="kpi-label">Equity Audit Baseline</span>
+          <strong class="kpi-value">20 Tracts · 19%</strong>
+          <span class="kpi-note">Real ACS Poverty &amp; Transit Rates</span>
         </div>
       </div>
 
+      <!-- Layer 3: HITL Priority Controls -->
+      <div class="card hitl-card">
+        <div class="card-header">
+          <div>
+            <h2>Layer 3 — Human-in-the-Loop (HITL) Priority Controls</h2>
+            <p class="card-desc">Adjust priority weights to test how the ADK recommendation and $50,000 allocation shift in real time.</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-secondary btn-sm" id="resetWeightsBtn">Reset Defaults</button>
+            <button class="btn btn-primary btn-sm" id="viewMemoBtn">📄 Preview Grant Memo JSON</button>
+          </div>
+        </div>
+        <div class="hitl-grid">
+          <label class="slider-group">
+            <div class="slider-top">
+              <span>Footfall Proximity (<code>DrawsFootfall</code>)</span>
+              <strong id="valFootfall">30%</strong>
+            </div>
+            <input type="range" id="wFootfall" min="0" max="100" value="30" />
+          </label>
+          <label class="slider-group">
+            <div class="slider-top">
+              <span>Backward Supply Cascade (<code>&lt;-[:Supplies]-</code>)</span>
+              <strong id="valSupply">35%</strong>
+            </div>
+            <input type="range" id="wSupply" min="0" max="100" value="35" />
+          </label>
+          <label class="slider-group">
+            <div class="slider-top">
+              <span>SBA 7(a) Fragility (REAL FOIA)</span>
+              <strong id="valSba">15%</strong>
+            </div>
+            <input type="range" id="wSba" min="0" max="100" value="15" />
+          </label>
+          <label class="slider-group">
+            <div class="slider-top">
+              <span>Neighborhood Equity Need (ACS Tracts)</span>
+              <strong id="valEquity">20%</strong>
+            </div>
+            <input type="range" id="wEquity" min="0" max="100" value="20" />
+          </label>
+        </div>
+        <div class="hitl-footer">
+          <label class="toggle-wrap">
+            <input type="checkbox" id="equityCarveout" checked />
+            <span><strong>Enable Equity Carve-Out</strong> — Reserve $8,000 for footfall-hit personal-service leaves (0 supply edges due to mechanical BEA bias)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- View 1: Store Table -->
       <div class="card table-card">
         <div class="card-header">
           <div>
-            <h2>Grant Applicant Stores</h2>
-            <p class="card-desc">Click any store row to open its <strong>Hidden Business Cases</strong> &amp; <strong>Interactive Supply Cascade Graph</strong>.</p>
+            <h2>Proactively Discovered Mission Street Stores</h2>
+            <p class="card-desc">Click any store row to open its <strong>Hidden Business Cases</strong> &amp; <strong>Bidirectional Supply/Footfall Graph</strong>.</p>
           </div>
-          <button class="btn btn-primary" id="refreshReasoningBtn">✨ Refresh ADK Agent Reasoning</button>
+          <span class="pill pill-modeled">Ranked by Layer 1 + Layer 2 + HITL Weights</span>
         </div>
 
         <div class="table-wrap">
@@ -61,40 +112,52 @@
             <thead>
               <tr>
                 <th style="width: 24%;">Store Name</th>
-                <th style="width: 18%;">Industry</th>
-                <th style="width: 14%;">Money Needed</th>
+                <th style="width: 17%;">Industry</th>
+                <th style="width: 15%;">Money Needed / Grant</th>
                 <th style="width: 44%;">Agent Reason — Why This Store Needs the Money</th>
               </tr>
             </thead>
             <tbody id="storeTableBody">
-              <tr><td colspan="4" class="loading-cell">Loading corridor applicants...</td></tr>
+              <tr><td colspan="4" class="loading-cell">Running Layer 1–3 scoring algorithm...</td></tr>
             </tbody>
           </table>
         </div>
+      </div>
+
+      <!-- Collapsible Grant Memo JSON Contract Drawer -->
+      <div id="memoModal" class="card memo-drawer hidden">
+        <div class="card-header">
+          <div>
+            <h2>Shared Agent ↔ UI Grant Memo Contract (JSON)</h2>
+            <p class="card-desc">Live output generated under your current HITL weights for the #1 recommended store vs. runner-up.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="closeMemoBtn">Close ✕</button>
+        </div>
+        <pre id="memoJsonPre" class="memo-pre"></pre>
       </div>
     </section>
 
     <!-- ==================== VIEW 2: STORE DETAIL + GRAPH ==================== -->
     <section id="view-detail" class="view">
       <div class="detail-nav">
-        <button class="btn btn-secondary" id="backToTableBtn">← Back to Store Table</button>
+        <button class="btn btn-secondary" id="backToTableBtn">← Back to Mission Street Table</button>
         <div class="detail-nav-right">
+          <span class="legend-item"><span class="dot dot-emp"></span> Closing Anchor Block</span>
           <span class="legend-item"><span class="dot dot-seed"></span> Selected Store</span>
-          <span class="legend-item"><span class="dot dot-hop1"></span> Hop 1 Buyer</span>
-          <span class="legend-item"><span class="dot dot-hop2"></span> Hop 2 Hidden Cascade</span>
-          <span class="legend-item"><span class="dot dot-emp"></span> Employer Block (Footfall)</span>
+          <span class="legend-item"><span class="dot dot-hop1"></span> Hop 1 Connected</span>
+          <span class="legend-item"><span class="dot dot-hop2"></span> Hop 2 Hidden Upstream</span>
         </div>
       </div>
 
       <div class="card store-hero" id="storeHero"></div>
 
       <div class="detail-grid">
-        <!-- Left: Interactive Supply Graph -->
+        <!-- Left: Interactive Track 3 Supply & Footfall Graph -->
         <div class="card graph-card">
           <div class="card-header">
             <div>
-              <h2>Supply &amp; Footfall Cascade Graph</h2>
-              <p class="card-desc">Each node shows the <strong>Store Name</strong> &amp; <strong>Money Needed ($)</strong>. Click <strong>any node</strong> to inspect its hidden business case and connections.</p>
+              <h2>Track 3 Bidirectional Graph (Footfall Forward + Supplies Backward)</h2>
+              <p class="card-desc">Every node displays <strong>Store Name</strong> &amp; <strong>Money Needed ($)</strong>. Click <strong>any node</strong> to inspect its hidden business case and connections.</p>
             </div>
             <span class="pill pill-modeled">Dashed = MODELED (BEA/LEHD) · SBA = REAL</span>
           </div>
@@ -103,23 +166,23 @@
             <svg id="cascadeSvg" class="cascade-svg" viewBox="0 0 860 500" preserveAspectRatio="xMidYMid meet"></svg>
           </div>
 
-          <details class="gql-box">
-            <summary>View Exact BigQuery Property Graph Query (GQL)</summary>
+          <details class="gql-box" open>
+            <summary>Layer 1 BigQuery Property Graph Query (Track 3 GQL)</summary>
             <pre id="gqlCode"></pre>
           </details>
         </div>
 
-        <!-- Right: Per-Node Inspector (Hidden Case + Connections + ADK Q&A) -->
+        <!-- Right: Per-Node Inspector -->
         <aside class="card inspector-card" id="nodeInspector">
           <div class="inspector-header">
-            <span class="badge" id="inspHopBadge">Seed Store</span>
+            <span class="badge" id="inspHopBadge">Selected Store</span>
             <h2 id="inspName">Select a node</h2>
             <p class="muted" id="inspMeta"></p>
           </div>
 
           <div class="money-banner">
             <div>
-              <span class="money-label">Money Needed / Exposed Buffer</span>
+              <span class="money-label">Money Needed / Vulnerability Buffer</span>
               <strong class="money-amount" id="inspMoney">$0</strong>
             </div>
             <div class="money-sub">
@@ -134,26 +197,26 @@
           </div>
 
           <div class="inspector-section">
-            <h3>Connections for This Node</h3>
+            <h3>Connections for This Single Node</h3>
             <div class="conn-group">
-              <h4>← Incoming Dependencies (Relies On)</h4>
+              <h4>← Incoming Edges (Footfall / Upstream Supply)</h4>
               <div id="inspIncoming" class="conn-list"></div>
             </div>
             <div class="conn-group">
-              <h4>→ Outgoing Exposure (Protects Downstream)</h4>
+              <h4>→ Outgoing Edges (Downstream Buyers)</h4>
               <div id="inspOutgoing" class="conn-list"></div>
             </div>
           </div>
 
           <div class="inspector-section agent-ask-box">
-            <h3>Ask ADK Grant Advisor</h3>
+            <h3>Ask Layer 2 ADK Grant Advisor</h3>
             <div class="quick-chips">
-              <button class="chip" data-prompt="Explain the hidden business case for this node and why funding matters.">Why fund?</button>
-              <button class="chip" data-prompt="Draft a concise Friday Grant Memo comparing this store against the runner-up.">Draft Grant Memo</button>
-              <button class="chip" data-prompt="Run an equity and BEA industry-bias audit on this choice.">Equity Audit</button>
+              <button class="chip" data-prompt="Explain how the 16th St anchor closure reaches this node and why it matters.">Why exposed?</button>
+              <button class="chip" data-prompt="Write a concise Track 3 Grant Memo comparing this store against the runner-up.">Draft Grant Memo</button>
+              <button class="chip" data-prompt="Audit equity and BEA industry bias for this recommendation.">Equity Audit</button>
             </div>
             <form id="agentAskForm" class="ask-form">
-              <input type="text" id="agentQuestionInput" placeholder="Ask about this store or cascade..." />
+              <input type="text" id="agentQuestionInput" placeholder="Ask about this node, substitutability, or weights..." />
               <button type="submit" class="btn btn-primary btn-sm">Ask</button>
             </form>
             <div id="agentReplyBox" class="agent-reply hidden"></div>
