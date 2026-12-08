@@ -1,156 +1,349 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign In &bull; Corridor Grant Advisor &bull; Mission St Anchor Relief</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In · Corridor Grant Advisor · Mission St Anchor Relief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Inter', sans-serif; }
+    :root {
+      --bg-canvas: #F8F9FA;
+      --bg-surface: #FFFFFF;
+      --border-default: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-obsidian: #0F172A;
+      --accent-hover: #1E293B;
+      --terminal-green: #166534;
+      --terminal-green-bg: #F0FDF4;
+      --terminal-green-border: #BBF7D0;
+      --danger-text: #991B1B;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+      --shadow-card: 0 0 0 1px rgba(15, 23, 42, 0.08), 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    .login-card {
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      padding: 28px 28px 20px;
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--terminal-green-bg);
+      color: var(--terminal-green);
+      border: 1px solid var(--terminal-green-border);
+      width: fit-content;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .card-body {
+      padding: 24px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Cheeky Tooltip Box */
+    .tooltip-container {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .secret-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #2563EB;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 4px 10px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+    .secret-trigger:hover {
+      background: #DBEAFE;
+    }
+
+    .tooltip-popup {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 0;
+      width: 290px;
+      background: var(--accent-obsidian);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: all 0.18s ease;
+      pointer-events: none;
+    }
+
+    .tooltip-popup::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 24px;
+      border: 6px solid transparent;
+      border-top-color: var(--accent-obsidian);
+    }
+
+    .tooltip-container:hover .tooltip-popup {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Form Fields */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .form-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      background: #FAFAFA;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .form-input:focus {
+      border-color: var(--accent-obsidian);
+      background: #FFFFFF;
+    }
+
+    .btn-submit {
+      width: 100%;
+      height: 42px;
+      background: var(--accent-obsidian);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+      margin-top: 4px;
+    }
+    .btn-submit:hover {
+      background: var(--accent-hover);
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      display: none;
+    }
+
+    .card-footer {
+      padding: 14px 28px;
+      background: #FAFAFA;
+      border-top: 1px solid var(--border-default);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex items-center justify-center p-4 antialiased">
+<body>
 
-  <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
-    <!-- Header Banner -->
-    <div class="bg-gradient-to-r from-blue-700 to-indigo-800 p-6 text-white text-center relative">
-      <div class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center font-bold text-xl mx-auto mb-3 shadow-inner">
-        <i class="fa-solid fa-landmark"></i>
+  <div class="login-card">
+    <div class="card-header">
+      <div class="brand-badge">
+        <span>▲</span> Track 3 · Social Security
       </div>
-      <h1 class="text-xl font-extrabold tracking-tight">Corridor Grant Advisor</h1>
-      <p class="text-xs text-blue-100 mt-1 font-medium">City & County of San Francisco &bull; OEWD Emergency Relief</p>
-      <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-900/40 text-[11px] font-semibold text-blue-200 border border-blue-400/30">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        Mission St Corridor &bull; Track 3 Social Security
-      </div>
+      <h1 class="card-title">Corridor Grant Advisor</h1>
+      <p class="card-subtitle">
+        City &amp; County of San Francisco · OEWD Emergency Anchor Relief
+      </p>
     </div>
 
-    <!-- Login Body -->
-    <div class="p-6 sm:p-8">
-      <div class="mb-5">
-        <h2 class="text-base font-bold text-slate-900">Officer Authentication</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Please sign in to access the Grant Advisor portal and execute award allocations.</p>
-      </div>
-
-      <!-- Quick Demo Credentials Callout -->
-      <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-5 text-xs text-blue-900">
-        <div class="flex items-center justify-between mb-1.5 font-bold">
-          <span class="flex items-center gap-1.5 text-blue-800">
-            <i class="fa-solid fa-key text-blue-600"></i> Sample Officer Credentials
-          </span>
-          <button type="button" onclick="fillDemo()" class="text-[11px] bg-blue-600 text-white hover:bg-blue-700 px-2 py-0.5 rounded-md font-semibold transition">
-            Auto-Fill
-          </button>
-        </div>
-        <div class="grid grid-cols-2 gap-1 text-[11px] font-mono text-slate-700">
-          <div>User: <span class="font-semibold text-blue-950">officer@sf.gov</span></div>
-          <div>Pass: <span class="font-semibold text-blue-950">mission2026</span></div>
+    <div class="card-body">
+      <!-- Cheeky Hover Tooltip -->
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;font-weight:600;color:var(--text-primary);">Officer Portal Gate</span>
+        
+        <div class="tooltip-container">
+          <div class="secret-trigger">
+            <span>🤫</span> Pssst... Need the login?
+          </div>
+          <div class="tooltip-popup">
+            <strong style="display:block;margin-bottom:4px;color:#93C5FD;">Don't worry, we won't tell the City Auditor.</strong>
+            <div style="font-family:var(--font-mono);font-size:11px;margin-bottom:6px;opacity:0.9;">
+              User: <span style="color:#6EE7B7;">officer@sf.gov</span><br/>
+              Pass: <span style="color:#6EE7B7;">mission2026</span>
+            </div>
+            <button type="button" onclick="autoFill()" style="background:#2563EB;color:#fff;border:none;border-radius:4px;padding:3px 8px;font-size:10px;font-family:var(--font-mono);cursor:pointer;">
+              Auto-Fill for me ⚡
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- Error Box -->
-      <div id="error-box" class="hidden bg-rose-50 border border-rose-200 text-rose-800 text-xs rounded-xl p-3 mb-4 flex items-start gap-2">
-        <i class="fa-solid fa-circle-exclamation text-rose-500 mt-0.5 shrink-0"></i>
-        <span id="error-msg">Invalid credentials. Please try again.</span>
-      </div>
+      <div id="error-box" class="alert-error"></div>
 
-      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label for="username" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-            Email or Officer ID
-          </label>
-          <div class="relative">
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 text-xs">
-              <i class="fa-solid fa-envelope"></i>
-            </div>
-            <input
-              type="text"
-              id="username"
-              required
-              value="officer@sf.gov"
-              class="w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
-              placeholder="officer@sf.gov"
-            >
-          </div>
+      <form id="login-form" onsubmit="handleLogin(event)" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-group">
+          <label for="username" class="form-label">Email or Officer ID</label>
+          <input type="text" id="username" class="form-input" required value="officer@sf.gov" placeholder="officer@sf.gov" />
         </div>
 
-        <div>
-          <label for="password" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-            Password
-          </label>
-          <div class="relative">
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 text-xs">
-              <i class="fa-solid fa-lock"></i>
-            </div>
-            <input
-              type="password"
-              id="password"
-              required
-              value="mission2026"
-              class="w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
-              placeholder="••••••••••••"
-            >
-          </div>
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-input" required value="mission2026" placeholder="••••••••••••" />
         </div>
 
-        <button
-          type="submit"
-          id="btn-submit"
-          class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs sm:text-sm rounded-lg shadow-sm hover:shadow transition flex items-center justify-center gap-2 cursor-pointer mt-2"
-        >
+        <button type="submit" id="btn-submit" class="btn-submit">
           <span>Sign In to Dashboard</span>
-          <i class="fa-solid fa-arrow-right text-xs"></i>
+          <span>→</span>
         </button>
       </form>
+    </div>
 
-      <div class="mt-6 pt-4 border-t border-slate-200 text-center text-[11px] text-slate-400">
-        Google Cloud Run &bull; BigQuery GQL &bull; ADK Agent Platform
-      </div>
+    <div class="card-footer">
+      Google Cloud Run · BigQuery Property Graph · 4-Agent ADK
     </div>
   </div>
 
   <script>
-    function fillDemo() {
-      document.getElementById('username').value = 'officer@sf.gov';
-      document.getElementById('password').value = 'mission2026';
+    function autoFill() {
+      document.getElementById("username").value = "officer@sf.gov";
+      document.getElementById("password").value = "mission2026";
     }
 
     async function handleLogin(e) {
       e.preventDefault();
-      const errBox = document.getElementById('error-box');
-      const errMsg = document.getElementById('error-msg');
-      const btn = document.getElementById('btn-submit');
+      const errBox = document.getElementById("error-box");
+      const btn = document.getElementById("btn-submit");
 
-      errBox.classList.add('hidden');
+      errBox.style.display = "none";
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating...';
+      btn.innerHTML = "<span>Authenticating...</span>";
 
-      const username = document.getElementById('username').value.trim();
-      const password = document.getElementById('password').value.trim();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
 
       try {
-        const res = await fetch('/api/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ username, password })
         });
         const data = await res.json();
-        if (res.ok && data.status === 'ok') {
-          btn.innerHTML = '<i class="fa-solid fa-check"></i> Redirecting...';
-          window.location.href = data.redirect || '/';
+        if (res.ok && data.status === "ok") {
+          btn.innerHTML = "<span>Redirecting...</span>";
+          window.location.href = data.redirect || "/";
         } else {
-          errMsg.textContent = data.detail || 'Authentication failed. Please verify credentials.';
-          errBox.classList.remove('hidden');
+          errBox.textContent = data.detail || "Authentication failed. Check your credentials.";
+          errBox.style.display = "block";
           btn.disabled = false;
-          btn.innerHTML = '<span>Sign In to Dashboard</span> <i class="fa-solid fa-arrow-right text-xs"></i>';
+          btn.innerHTML = "<span>Sign In to Dashboard</span> <span>→</span>";
         }
       } catch (err) {
-        errMsg.textContent = 'Connection error. Please try again.';
-        errBox.classList.remove('hidden');
+        errBox.textContent = "Server connection error. Please try again.";
+        errBox.style.display = "block";
         btn.disabled = false;
-        btn.innerHTML = '<span>Sign In to Dashboard</span> <i class="fa-solid fa-arrow-right text-xs"></i>';
+        btn.innerHTML = "<span>Sign In to Dashboard</span> <span>→</span>";
       }
     }
   </script>
